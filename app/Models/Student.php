@@ -72,6 +72,11 @@ class Student extends Model
         return $this->hasMany(MonthlyStatement::class);
     }
 
+    public function academic_milestones()
+    {
+        return $this->hasMany(AcademicMilestone::class);
+    }
+
 
     //    protected static function booted()
     //    {

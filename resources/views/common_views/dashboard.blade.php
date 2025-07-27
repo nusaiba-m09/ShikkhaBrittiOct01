@@ -31,6 +31,102 @@
     <!-- Main content -->
     <section class="content">
         <div class="container-fluid px-lg-4">
+            
+            @role('SUPER_ADMIN|TENANT')
+            <!-- Alert Statistics -->
+            <div class="row mb-4">
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-info">
+                        <div class="inner">
+                            <h3>{{ $stats['total_students'] ?? 0 }}</h3>
+                            <p>Total Students</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <a href="{{ route('manage_mentors.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-success">
+                        <div class="inner">
+                            <h3>{{ $stats['active_scholarships'] ?? 0 }}</h3>
+                            <p>Active Scholarships</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <a href="{{ route('manage_scholarships_index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-warning">
+                        <div class="inner">
+                            <h3>{{ $stats['pending_alerts'] ?? 0 }}</h3>
+                            <p>Pending Alerts</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <a href="{{ route('alerts.index') }}" class="small-box-footer">View Alerts <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-danger">
+                        <div class="inner">
+                            <h3>{{ $stats['critical_alerts'] ?? 0 }}</h3>
+                            <p>Critical Alerts</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <a href="{{ route('alerts.index', ['priority' => 'CRITICAL']) }}" class="small-box-footer">View Critical <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            @if(isset($recentAlerts) && $recentAlerts->count() > 0)
+            <!-- Recent Alerts -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-bell"></i> Recent Alerts Requiring Attention
+                            </h3>
+                            <div class="card-tools">
+                                <a href="{{ route('alerts.index') }}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-list"></i> View All Alerts
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            @foreach($recentAlerts as $alert)
+                                <div class="alert alert-{{ $alert->priority === 'CRITICAL' ? 'danger' : ($alert->priority === 'HIGH' ? 'warning' : 'info') }} alert-dismissible">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h5>
+                                        <i class="icon fas fa-{{ $alert->priority === 'CRITICAL' ? 'exclamation-triangle' : 'bell' }}"></i> 
+                                        {{ $alert->title }}
+                                    </h5>
+                                    <p>{{ $alert->message }}</p>
+                                    <small class="text-muted">
+                                        Student: {{ $alert->student->name ?? 'N/A' }} | 
+                                        Created: {{ $alert->created_at->diffForHumans() }}
+                                    </small>
+                                    <div class="mt-2">
+                                        <a href="{{ route('alerts.show', $alert) }}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i> Review Alert
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
+            @endrole
+            
             {{-------------------Profile Info----------------}}
             <div class="row d-flex justify-content-center mb-4">
                 <div class="col-xl-12 col-md-12">

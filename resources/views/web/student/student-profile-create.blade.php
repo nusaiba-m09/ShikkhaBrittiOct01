@@ -282,9 +282,9 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Your Email</label>
+                                            <label>Your Email <span class="text-muted">(Optional)</span></label>
                                             <input type="email" name="email" class="form-control"
-                                                placeholder="Your Email" value="{{ auth()->user()->email }}">
+                                                placeholder="Your Email (Optional)" value="{{ auth()->user()->email }}">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -297,8 +297,8 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Date of Birth <span class="text-danger font-weight-bold">*</span></label>
-                                            <input type="date" name="dob" class="form-control" required>
+                                            <label>Date of Birth <span class="text-muted">(Optional)</span></label>
+                                            <input type="date" name="dob" class="form-control">
                                         </div>
                                     </div>
                                     <div class="col-md-6">

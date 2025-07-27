@@ -148,9 +148,21 @@
                                         {{-- <input type="hidden" name="user_id" value="{{ auth()->user()->id }}"> --}}
                                         <input type="hidden" name="tenant_id" value="{{ $scholarship->tenant_id }}">
                                         <input type="hidden" name="scholarship_id" value="{{ $scholarship->id }}">
-                                           <button class="default-btn ">
-                                                Apply Now
-                                            </button>
+                                        
+                                        <div class="form-group mb-3">
+                                            <label for="mentor_id" class="form-label"><strong>Select Mentor <span class="text-danger">*</span></strong></label>
+                                            <select name="mentor_id" class="form-control" required>
+                                                <option value="">Choose a mentor...</option>
+                                                @foreach(\App\Models\Mentor::with('user')->get() as $mentor)
+                                                    <option value="{{ $mentor->id }}">{{ $mentor->user->name ?? 'Mentor #'.$mentor->id }}</option>
+                                                @endforeach
+                                            </select>
+                                            <small class="text-muted">You must select a mentor to apply for this scholarship.</small>
+                                        </div>
+                                        
+                                        <button class="default-btn ">
+                                             Apply Now
+                                         </button>
                                     </form>
                                 </div>
                             @endif

@@ -13,6 +13,10 @@ use App\Http\Controllers\Tenant\TenantScholarshipController;
 use App\Http\Controllers\Tenant\ManageMentorAccountController;
 use App\Http\Controllers\Tenant\ManageMentorController;
 use App\Http\Controllers\Tenant\ManageMonthlyStatementController;
+use App\Http\Controllers\AlertController;
+use App\Http\Controllers\BillingConfigurationController;
+use App\Http\Controllers\EnhancedBillingController;
+use App\Http\Controllers\RenewalController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -175,3 +179,31 @@ Route::POST('/manage-monthly-statement-date-search', [ManageMonthlyStatementCont
 
 // send sms test
 Route::POST('/sendSingleSMS', [ManageApplicationController::class, 'sendSingleSMS'])->name('send_single_sms')->middleware('auth');
+
+/*
+-----------------------------------------------------------
+ ==== Admin Alerts System  ===
+-----------------------------------------------------------
+*/
+Route::resource('alerts', AlertController::class)->middleware('auth');
+Route::POST('/alerts/{alert}/update-status', [AlertController::class, 'update'])->name('alerts.update_status')->middleware('auth');
+
+/*
+-----------------------------------------------------------
+ ==== Enhanced Billing System  ===
+-----------------------------------------------------------
+*/
+Route::GET('/billing/configurations', [BillingConfigurationController::class, 'index'])->name('billing.configurations')->middleware('auth');
+Route::POST('/billing/configurations', [BillingConfigurationController::class, 'update'])->name('billing.configurations.update')->middleware('auth');
+Route::GET('/enhanced-billing', [EnhancedBillingController::class, 'index'])->name('enhanced.billing.index')->middleware('auth');
+Route::POST('/enhanced-billing/generate', [EnhancedBillingController::class, 'generate'])->name('enhanced.billing.generate')->middleware('auth');
+Route::GET('/enhanced-billing/{id}', [EnhancedBillingController::class, 'show'])->name('enhanced.billing.show')->middleware('auth');
+Route::POST('/enhanced-billing/{id}/status', [EnhancedBillingController::class, 'updateStatus'])->name('enhanced.billing.update_status')->middleware('auth');
+
+/*
+-----------------------------------------------------------
+ ==== Renewal Management System  ===
+-----------------------------------------------------------
+*/
+Route::resource('renewals', RenewalController::class)->middleware('auth');
+Route::POST('/renewals/{id}/process', [RenewalController::class, 'process'])->name('renewals.process')->middleware('auth');

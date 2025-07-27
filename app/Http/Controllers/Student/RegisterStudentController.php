@@ -72,7 +72,8 @@ class RegisterStudentController extends Controller
             'user_id' => 'required',
             'name' => 'required',
             'phone' => 'required',
-            'dob' => 'required',
+            'dob' => 'nullable', // Made optional
+            'email' => 'nullable|email', // Made optional but validate email format if provided
             'father_name' => 'required',
             'mother_name' => 'required',
             'aim_in_life' => 'required',

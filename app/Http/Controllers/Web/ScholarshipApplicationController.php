@@ -44,18 +44,26 @@ class ScholarshipApplicationController extends Controller
      */
     public function store(Request $request)
     {
+        // Validate mentor selection
+        $request->validate([
+            'mentor_id' => 'required|exists:mentors,id',
+            'scholarship_id' => 'required|exists:scholarships,id'
+        ]);
+
         $scholarship_id = $request->scholarship_id;
         $user = User::find(auth()->user()->id);
         $student = $user->student_information;
 
         // dd($student->id);
 
-
         if (!$student)
             return redirect()->route('student_profile_create')->with('warning', 'Complete your profile to apply for scholarships.');
 
         elseif (Document::where('documentable_id', $student->id)->exists()) {
-            $student->scholarships()->attach($request->scholarship_id);
+            // Attach scholarship with mentor assignment
+            $student->scholarships()->attach($request->scholarship_id, [
+                'mentor_id' => $request->mentor_id
+            ]);
 
             return redirect()->route('student_account')->with('success', 'Scholarship Application submitted successfully. We will contact you soon.Please add a valid account if you did not add.');
         }

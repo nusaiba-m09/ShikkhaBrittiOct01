@@ -4,15 +4,35 @@ namespace App\Http\Controllers\CommonControllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\AdminAlert;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
 
     public function index()
     {
-        return view('common_views.dashboard');
+        // Get dashboard statistics
+        $stats = [
+            'total_students' => DB::table('students')->count(),
+            'active_scholarships' => DB::table('scholarships')->where('is_active', true)->count(),
+            'pending_alerts' => AdminAlert::pending()->count(),
+            'critical_alerts' => AdminAlert::critical()->pending()->count(),
+            'pending_renewals' => DB::table('scholarship_renewals')->where('status', 'PENDING')->count(),
+            'total_mentors' => DB::table('mentors')->count()
+        ];
+
+        // Get recent alerts for quick view
+        $recentAlerts = AdminAlert::with(['student'])
+            ->pending()
+            ->orderBy('priority', 'desc')
+            ->orderBy('created_at', 'desc')
+            ->limit(5)
+            ->get();
+
+        return view('common_views.dashboard', compact('stats', 'recentAlerts'));
     }
 
 

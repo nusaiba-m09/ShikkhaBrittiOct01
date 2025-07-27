@@ -85,6 +85,17 @@
                 {{-- @can('admin-can', 'tenant-can') --}}
                 @role('SUPER_ADMIN|TENANT')
                 <li class="nav-item">
+                    <a href="{{ route('alerts.index') }}" class="nav-link">
+                        <i class="nav-icon fas fa-bell"></i>
+                        <p>
+                            Admin Alerts
+                            @if(\App\Models\AdminAlert::pending()->count() > 0)
+                                <span class="badge badge-danger navbar-badge">{{ \App\Models\AdminAlert::pending()->count() }}</span>
+                            @endif
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{ route('manage_scholarships_create') }}" class="nav-link">
                         <i class="nav-icon fas fa-book"></i>
                         <p>
@@ -105,6 +116,17 @@
                         <i class="nav-icon fas fa-check-circle"></i>
                         <p>
                             Approved Applications
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('renewals.index') }}" class="nav-link">
+                        <i class="nav-icon fas fa-sync-alt"></i>
+                        <p>
+                            Renewal Management
+                            @if(\DB::table('scholarship_renewals')->where('status', 'PENDING')->count() > 0)
+                                <span class="badge badge-warning navbar-badge">{{\DB::table('scholarship_renewals')->where('status', 'PENDING')->count()}}</span>
+                            @endif
                         </p>
                     </a>
                 </li>
@@ -162,6 +184,22 @@
                             <a href="{{ route('manage_monthly_statement_index') }}" class="nav-link">
                                 <i class="far fa-circle nav-icon text-success"></i>
                                 <p>Statement List</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('billing.configurations') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-warning"></i>
+                                <p>Billing Settings</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('enhanced.billing.index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-info"></i>
+                                <p>Enhanced Billing</p>
                             </a>
                         </li>
                     </ul>
