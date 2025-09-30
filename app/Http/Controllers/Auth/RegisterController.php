@@ -139,13 +139,24 @@ class RegisterController extends Controller
         $otp_hash = session('otp');
 
         if (Hash::check($input_otp, $otp_hash)) {
-            $user = session('user');
+            $userData = session('user');
             
             try {
+                // Create a new User model with fresh database connection
+                $user = new User();
+                $user->name = $userData->name;
+                $user->email = $userData->email;
+                $user->phone = $userData->phone;
+                $user->password = $userData->password; // Already hashed
+                $user->photo_url = null;
+                $user->user_type = 'STUDENT';
+                
                 // Save the user to the database
                 $user->save();
                 
-                // Clear the session data first
+                \Log::info('User successfully created: ' . $user->name . ' (ID: ' . $user->id . ')');
+                
+                // Clear the session data
                 $request->session()->forget(['otp', 'user', 'count']);
                 
                 // Login the user using Auth::login with the saved user
@@ -166,6 +177,7 @@ class RegisterController extends Controller
             } catch (\Exception $e) {
                 // Log the actual error for debugging
                 \Log::error('Registration failed: ' . $e->getMessage());
+                \Log::error('Stack trace: ' . $e->getTraceAsString());
                 return back()->with('message', 'Registration failed: ' . $e->getMessage());
             }
         } else {

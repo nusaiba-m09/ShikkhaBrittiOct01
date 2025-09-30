@@ -56,13 +56,66 @@
                                         {{ (new DateTime($month_year))->format('F-Y') }} : Statement List
                                     </h1>
 
-                                    <a href="{{ route('manage_statement_search') }}"
-                                        class="btn-sm btn-primary shadow-sm"><i class="fa fa-search mr-2"></i>
-                                        Search again
-                                    </a>
+                                    <div>
+                                        <a href="{{ route('manage_statement_search') }}"
+                                            class="btn-sm btn-primary shadow-sm"><i class="fa fa-search mr-2"></i>
+                                            Search again
+                                        </a>
+                                        <button type="button" class="btn-sm btn-danger shadow-sm ml-2" data-toggle="modal" data-target="#bulkDeleteModal">
+                                            <i class="fa fa-trash mr-2"></i>
+                                            Bulk Delete Month
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                            @if ($statements->count() != null)
+                            {{-- Debug Information --}}
+                            @if(config('app.debug'))
+                                <div class="alert alert-info">
+                                    <strong>Debug Info:</strong> 
+                                    Found {{ $statements->count() }} statements for month: {{ $month_year }}
+                                    @if($statements->count() > 0)
+                                        <br>First statement ID: {{ $statements->first()->id }}
+                                        <br>Scholarship ID: {{ $statements->first()->scholarship_id }}
+                                    @endif
+                                </div>
+                            @endif
+                            
+                            {{-- Summary Section --}}
+                            @if(($office_rent ?? 0) > 0 || ($coordinator_salary ?? 0) > 0)
+                                <div class="alert alert-success">
+                                    <h5><i class="fas fa-calculator"></i> Cost Summary</h5>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <strong>Total Scholarship Amount:</strong><br>
+                                            <span class="text-primary">{{ number_format($total_scholarship_amount ?? 0, 2) }} BDT</span>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <strong>Total Charges (2%):</strong><br>
+                                            <span class="text-warning">{{ number_format($total_charges ?? 0, 2) }} BDT</span>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <strong>Subtotal:</strong><br>
+                                            <span class="text-info">{{ number_format($total_grand_total ?? 0, 2) }} BDT</span>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <strong>Additional Costs:</strong><br>
+                                            <span class="text-danger">{{ number_format($additional_costs ?? 0, 2) }} BDT</span>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="text-center">
+                                        <h4><strong>FINAL TOTAL: {{ number_format($final_total ?? 0, 2) }} BDT</strong></h4>
+                                        @if(($office_rent ?? 0) > 0)
+                                            <small class="text-muted">Includes Office Rent: {{ number_format($office_rent, 2) }} BDT</small><br>
+                                        @endif
+                                        @if(($coordinator_salary ?? 0) > 0)
+                                            <small class="text-muted">Includes Coordinator Salary: {{ number_format($coordinator_salary, 2) }} BDT</small>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endif
+                            
+                            @if ($statements->count() != null && $statements->count() > 0)
                                 <a type="button" class="btn-sm btn-success float-right" data-toggle="modal"
                                     data-target="#status_change_modal"
                                     data-scholarship_id_u="{{ $statements->first()->scholarship_id }}"
@@ -88,9 +141,10 @@
                                         <th>Name</th>
                                         <th>ID</th>
                                         <th>Phone</th>
-                                        <th>Amount</th>
-                                        <th>Charge</th>
-                                        <th>Total</th>
+                                        <th>Scholarship Amount</th>
+                                        <th>Charges</th>
+                                        <th>Grand Total</th>
+                                        <th>Account Type</th>
                                         <th>Payee - (Mentor/Student)</th>
                                         <th>Status</th>
                                         <th>Month</th>
@@ -101,43 +155,88 @@
                                 </thead>
                                 <tfoot>
                                     <tr style="color: blueviolet" id="total">
-                                        <td colspan="3"></td>
-
-                                        <td>Total Amount (Monthly):</td>
-                                        <td>
-                                            {{ $totalAmount = DB::table('monthly_statements')->where('month_year', $month_year)->get()->sum('approved_amount') }}
-                                        </td>
-                                        <td>
-                                            {{ $totalAmount = DB::table('monthly_statements')->where('month_year', $month_year)->get()->sum('approval_cost') }}
-                                        </td>
-                                        <td>
-                                            {{ $totalAmount =DB::table('monthly_statements')->where('month_year', $month_year)->get()->sum('approved_amount') +DB::table('monthly_statements')->where('month_year', $month_year)->get()->sum('approval_cost') }}
-                                        </td>
-                                        <td colspan="5"></td>
+                                        <td colspan="4"></td>
+                                        <td><strong>Total Scholarship Amount:</strong></td>
+                                        <td><strong>Total Charges:</strong></td>
+                                        <td><strong>Total Grand Total:</strong></td>
+                                        <td colspan="7"></td>
                                     </tr>
+                                    <tr style="color: blueviolet" id="total">
+                                        <td colspan="4"></td>
+                                        <td>
+                                            {{ number_format($total_scholarship_amount ?? $statements->sum('approved_amount'), 2) }} BDT
+                                        </td>
+                                        <td>
+                                            {{ number_format($total_charges ?? $statements->sum('charges'), 2) }} BDT
+                                        </td>
+                                        <td>
+                                            {{ number_format($total_grand_total ?? $statements->sum('grand_total'), 2) }} BDT
+                                        </td>
+                                        <td colspan="7"></td>
+                                    </tr>
+                                    
+                                    @if(($office_rent ?? 0) > 0 || ($coordinator_salary ?? 0) > 0)
+                                        <tr style="color: #dc3545" id="additional-costs">
+                                            <td colspan="4"></td>
+                                            <td><strong>Additional Costs:</strong></td>
+                                            <td colspan="2">
+                                                @if(($office_rent ?? 0) > 0)
+                                                    <strong>Office Rent:</strong> {{ number_format($office_rent, 2) }} BDT<br>
+                                                @endif
+                                                @if(($coordinator_salary ?? 0) > 0)
+                                                    <strong>Coordinator Salary:</strong> {{ number_format($coordinator_salary, 2) }} BDT<br>
+                                                @endif
+                                                <strong>Total Additional:</strong> {{ number_format($additional_costs ?? 0, 2) }} BDT
+                                            </td>
+                                            <td colspan="7"></td>
+                                        </tr>
+                                        
+                                        <tr style="color: #28a745; font-weight: bold;" id="final-total">
+                                            <td colspan="4"></td>
+                                            <td><strong>FINAL TOTAL:</strong></td>
+                                            <td colspan="2">
+                                                <strong>{{ number_format($final_total ?? 0, 2) }} BDT</strong>
+                                            </td>
+                                            <td colspan="7"></td>
+                                        </tr>
+                                    @endif
                                 </tfoot>
                                 <tbody>
                                     @forelse($statements as $statement)
                                         <tr>
                                             <td>{{ $loop->index + 1 }}</td>
-                                            <td>{{ $statement->student->name }}</td>
-                                            <td>{{ $statement->student->sid }}</td>
-                                            <td>{{ $statement->student->phone }}</td>
-                                            <td>{{ $statement->approved_amount }}</td>
-                                            <td>{{ $statement->approval_cost }}</td>
-                                            <td>{{ $statement->total = $statement->approval_cost + $statement->approved_amount }}
+                                            <td>{{ $statement->student->name ?? 'N/A' }}</td>
+                                            <td>{{ $statement->student->sid ?? 'N/A' }}</td>
+                                            <td>{{ $statement->student->phone ?? 'N/A' }}</td>
+                                            <td>{{ number_format($statement->approved_amount ?? 0, 2) }} BDT</td>
+                                            <td>
+                                                @if(($statement->charges ?? 0) > 0)
+                                                    <span class="badge badge-warning">
+                                                        {{ number_format($statement->charges, 2) }} BDT
+                                                        <br><small>{{ \App\Services\ChargingService::getChargePercentage($statement->account->account_type ?? 'BANK') }}</small>
+                                                    </span>
+                                                @else
+                                                    <span class="badge badge-success">
+                                                        0.00 BDT<br><small>0%</small>
+                                                    </span>
+                                                @endif
+                                            </td>
+                                            <td><strong>{{ number_format($statement->grand_total ?? 0, 2) }} BDT</strong></td>
+                                            <td>
+                                                <span class="badge badge-info">
+                                                    {{ \App\Services\ChargingService::getAccountTypeDisplayName($statement->account->account_type ?? 'BANK') }}
+                                                </span>
                                             </td>
 
                                             @php
-                                                $payee = explode('\\', $statement->account->accountable_type);
+                                                $payee = $statement->account ? explode('\\', $statement->account->accountable_type) : ['', '', 'N/A'];
                                             @endphp
 
-                                            <td>{{ $statement->account->account_title }} - {{ $payee[2] }}</td>
+                                            <td>{{ $statement->account->account_title ?? 'N/A' }} - {{ $payee[2] ?? 'N/A' }}</td>
 
-                                            <td>{{ $statement->status }}</td>
-                                            <td>{{ (new DateTime($statement->month_year))->format('M-Y') }}</td>
-                                            <td>{{ \Illuminate\Support\Str::limit($statement->note, 40, $end = '...') }}
-                                            </td>
+                                            <td>{{ $statement->status ?? 'N/A' }}</td>
+                                            <td>{{ $statement->month_year ? (new DateTime($statement->month_year))->format('M-Y') : 'N/A' }}</td>
+                                            <td>{{ $statement->note ? \Illuminate\Support\Str::limit($statement->note, 40, $end = '...') : 'N/A' }}</td>
 
                                             <td class="no-wrap">
                                                 <a class="btn btn-sm btn-primary"
@@ -153,7 +252,7 @@
                                             <td>
                                                 <button type="button" class="btn btn-success btn-sm align-top"
                                                     data-toggle="modal"
-                                                    data-target="#exampleModalCenter{{ $statement->student->id }}"
+                                                    data-target="#exampleModalCenter{{ $statement->student->id ?? 0 }}"
                                                     data-placement="top"><i class="fa fa-sms fa-2x "></i></button>
 
                                                 @include('tenant.manage_statements.send_sms_modal')
@@ -161,6 +260,12 @@
 
                                         </tr>
                                     @empty
+                                        <tr>
+                                            <td colspan="12" class="text-center text-muted">
+                                                <h5>No statements found for the selected criteria</h5>
+                                                <p>Please check your search parameters and try again.</p>
+                                            </td>
+                                        </tr>
                                     @endforelse
                                 </tbody>
                                 
@@ -238,6 +343,58 @@
             </div>
         </div>
     </div>
+
+    {{-- Bulk Delete Modal --}}
+    <div class="modal fade" id="bulkDeleteModal" tabindex="-1" role="dialog" aria-labelledby="bulkDeleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="bulkDeleteModalLabel">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Bulk Delete Statements
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form method="POST" action="{{ route('manage_statement_bulk_delete') }}">
+                    @csrf
+                    <input type="hidden" name="month_year" value="{{ $month_year }}">
+                    <input type="hidden" name="scholarship_id" value="{{ $scholarship_id }}">
+                    <div class="modal-body text-center">
+                        <i class="fas fa-exclamation-circle fa-5x text-danger mb-3"></i>
+                        <h4 class="font-weight-bold text-danger">⚠️ WARNING ⚠️</h4>
+                        <p class="lead">You are about to <strong>DELETE ALL</strong> statements for:</p>
+                        <div class="alert alert-warning">
+                            <h5><i class="fas fa-calendar"></i> {{ (new DateTime($month_year))->format('F Y') }}</h5>
+                            @if($scholarship_id == 'ALL')
+                                <h5><i class="fas fa-graduation-cap"></i> ALL Scholarships</h5>
+                                <h5><i class="fas fa-users"></i> {{ $statements->count() }} Statements</h5>
+                            @else
+                                <h5><i class="fas fa-graduation-cap"></i> {{ $statements->first()->scholarship->scholarship_title ?? 'Unknown Scholarship' }}</h5>
+                                <h5><i class="fas fa-users"></i> {{ $statements->count() }} Statements</h5>
+                            @endif
+                        </div>
+                        <p class="text-danger font-weight-bold">
+                            <i class="fas fa-skull-crossbones"></i> This action CANNOT be undone!<br>
+                            All statement records will be permanently deleted!
+                        </p>
+                        <p class="text-muted small">Please type <strong>"DELETE"</strong> to confirm:</p>
+                        <input type="text" class="form-control text-center font-weight-bold" id="confirmDelete" 
+                            placeholder="Type DELETE to confirm" required pattern="DELETE" 
+                            title="Please type DELETE in capital letters">
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn btn-secondary btn-lg" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-danger btn-lg" id="bulkDeleteBtn" disabled>
+                            <i class="fas fa-trash-alt"></i> DELETE ALL
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('extra_js')
@@ -266,6 +423,26 @@
             var modal = $(this)
             modal.find('.modal-body #scholarship_id_d').val(scholarship_id)
         })
+    </script>
+
+    {{-- ------------Bulk Delete Confirmation Script-------------- --}}
+    <script>
+        $(document).ready(function() {
+            $('#confirmDelete').on('input', function() {
+                var value = $(this).val();
+                if (value === 'DELETE') {
+                    $('#bulkDeleteBtn').prop('disabled', false).removeClass('btn-secondary').addClass('btn-danger');
+                } else {
+                    $('#bulkDeleteBtn').prop('disabled', true).removeClass('btn-danger').addClass('btn-secondary');
+                }
+            });
+
+            // Reset the form when modal is closed
+            $('#bulkDeleteModal').on('hidden.bs.modal', function() {
+                $('#confirmDelete').val('');
+                $('#bulkDeleteBtn').prop('disabled', true);
+            });
+        });
     </script>
 
     <!-- jQuery -->
@@ -308,17 +485,15 @@
                         footer: true
                     },
                     {
-                        extend: 'print',
-                        footer: true,
-                        exportOptions: {
-                            columns: [0, 1, 2, 3,4,5,6,7,8,9]
-                        }
-                    },
-                    {
-                        extend: 'pdf',
-                        footer: true,
-                        exportOptions: {
-                            columns: [0, 1, 2, 3,4,5,6,7,8,9]
+                        text: '<i class="fa fa-file-pdf"></i> Monthly Statement PDF',
+                        className: 'btn-success',
+                        action: function (e, dt, node, config) {
+                            var url = '{{ route("manage_monthly_statement_html2pdf") }}' + 
+                                '?scholarship_id={{ $scholarship_id }}' + 
+                                '&month_year={{ urlencode($month_year) }}' +
+                                '&office_rent={{ $office_rent ?? 0 }}' +
+                                '&coordinator_salary={{ $coordinator_salary ?? 0 }}';
+                            window.open(url, '_blank');
                         }
                     }
                 ]

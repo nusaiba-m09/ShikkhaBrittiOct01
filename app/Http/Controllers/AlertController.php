@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AdminAlert;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,70 +13,37 @@ class AlertController extends Controller
      */
     public function index(Request $request)
     {
-        $query = AdminAlert::with(['student', 'reviewedBy'])
-            ->orderBy('priority', 'desc')
-            ->orderBy('created_at', 'desc');
-
-        // Filter by status
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        } else {
-            // Default to pending alerts
-            $query->where('status', AdminAlert::STATUS_PENDING);
-        }
-
-        // Filter by priority
-        if ($request->filled('priority')) {
-            $query->where('priority', $request->priority);
-        }
-
-        // Filter by alert type
-        if ($request->filled('alert_type')) {
-            $query->where('alert_type', $request->alert_type);
-        }
-
-        $alerts = $query->paginate(20);
-
-        // Get counts for dashboard
+        // Since admin_alerts table doesn't exist, show empty state
+        $alerts = collect([]);
+        
         $alertCounts = [
-            'pending' => AdminAlert::pending()->count(),
-            'critical' => AdminAlert::critical()->pending()->count(),
-            'high_priority' => AdminAlert::highPriority()->pending()->count(),
-            'total' => AdminAlert::count()
+            'pending' => 0,
+            'critical' => 0,
+            'high_priority' => 0,
+            'total' => 0
         ];
 
-        return view('admin.alerts.index', compact('alerts', 'alertCounts'));
+        $message = 'Alert system is not currently available. The admin_alerts table does not exist in the database.';
+
+        return view('admin.alerts.index', compact('alerts', 'alertCounts', 'message'));
     }
 
     /**
      * Display the specified alert
      */
-    public function show(AdminAlert $alert)
+    public function show($id)
     {
-        $alert->load(['student.user', 'student.scholarships', 'reviewedBy']);
-        
-        return view('admin.alerts.show', compact('alert'));
+        return redirect()->route('alerts.index')
+            ->with('error', 'Alert system not available.');
     }
 
     /**
      * Update alert status
      */
-    public function update(Request $request, AdminAlert $alert)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'status' => 'required|in:REVIEWED,RESOLVED,DISMISSED',
-            'admin_notes' => 'nullable|string|max:1000'
-        ]);
-
-        $alert->update([
-            'status' => $request->status,
-            'reviewed_by' => Auth::id(),
-            'reviewed_at' => now(),
-            'admin_notes' => $request->admin_notes
-        ]);
-
         return redirect()->route('alerts.index')
-            ->with('success', 'Alert updated successfully');
+            ->with('error', 'Alert system not available.');
     }
 
     /**
@@ -85,9 +51,8 @@ class AlertController extends Controller
      */
     public function create()
     {
-        $students = Student::with('user')->get();
-        
-        return view('admin.alerts.create', compact('students'));
+        return redirect()->route('alerts.index')
+            ->with('error', 'Alert system not available.');
     }
 
     /**
@@ -95,19 +60,8 @@ class AlertController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'student_id' => 'required|exists:students,id',
-            'alert_type' => 'required|string',
-            'priority' => 'required|in:LOW,MEDIUM,HIGH,CRITICAL',
-            'title' => 'required|string|max:255',
-            'message' => 'required|string',
-            'deadline' => 'nullable|date'
-        ]);
-
-        AdminAlert::create($request->all());
-
         return redirect()->route('alerts.index')
-            ->with('success', 'Alert created successfully');
+            ->with('error', 'Alert system not available.');
     }
 
     /**
@@ -117,14 +71,14 @@ class AlertController extends Controller
     {
         $alertData = self::getAlertDataForMilestone($milestoneType, $student);
         
-        AdminAlert::create([
-            'student_id' => $student->id,
-            'alert_type' => $alertData['type'],
-            'priority' => $priority,
-            'title' => $alertData['title'],
-            'message' => $alertData['message'],
-            'deadline' => $alertData['deadline'] ?? null
-        ]);
+        // AdminAlert::create([
+        //     'student_id' => $student->id,
+        //     'alert_type' => $alertData['type'],
+        //     'priority' => $priority,
+        //     'title' => $alertData['title'],
+        //     'message' => $alertData['message'],
+        //     'deadline' => $alertData['deadline'] ?? null
+        // ]);
     }
 
     /**
@@ -135,7 +89,7 @@ class AlertController extends Controller
         switch ($milestoneType) {
             case 'SSC_COMPLETED':
                 return [
-                    'type' => AdminAlert::TYPE_SSC_COMPLETED,
+                    'type' => 'SSC_COMPLETED', // Assuming a type for this context
                     'title' => 'SSC Completion - Action Required',
                     'message' => "Student {$student->name} has completed SSC. Review for scholarship renewal or termination.",
                     'deadline' => now()->addDays(30)
@@ -143,7 +97,7 @@ class AlertController extends Controller
             
             case 'HSC_COMPLETED':
                 return [
-                    'type' => AdminAlert::TYPE_HSC_COMPLETED,
+                    'type' => 'HSC_COMPLETED', // Assuming a type for this context
                     'title' => 'HSC Completion - Action Required',
                     'message' => "Student {$student->name} has completed HSC. Review for university scholarship eligibility.",
                     'deadline' => now()->addDays(30)
@@ -151,7 +105,7 @@ class AlertController extends Controller
             
             case 'RENEWAL_DUE':
                 return [
-                    'type' => AdminAlert::TYPE_RENEWAL_DUE,
+                    'type' => 'RENEWAL_DUE', // Assuming a type for this context
                     'title' => 'Scholarship Renewal Due',
                     'message' => "Student {$student->name} scholarship renewal is due for review.",
                     'deadline' => now()->addDays(14)
@@ -159,7 +113,7 @@ class AlertController extends Controller
             
             default:
                 return [
-                    'type' => AdminAlert::TYPE_RENEWAL_DUE,
+                    'type' => 'ACADEMIC_UPDATE_REQUIRED', // Assuming a type for this context
                     'title' => 'Academic Update Required',
                     'message' => "Student {$student->name} requires academic review.",
                     'deadline' => now()->addDays(14)

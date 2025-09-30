@@ -46,7 +46,7 @@ class ScholarshipApplicationController extends Controller
     {
         // Validate mentor selection
         $request->validate([
-            'mentor_id' => 'required|exists:mentors,id',
+            'mentor_id' => 'nullable|exists:mentors,id',
             'scholarship_id' => 'required|exists:scholarships,id'
         ]);
 
@@ -60,9 +60,19 @@ class ScholarshipApplicationController extends Controller
             return redirect()->route('student_profile_create')->with('warning', 'Complete your profile to apply for scholarships.');
 
         elseif (Document::where('documentable_id', $student->id)->exists()) {
-            // Attach scholarship with mentor assignment
-            $student->scholarships()->attach($request->scholarship_id, [
-                'mentor_id' => $request->mentor_id
+            // Attach scholarship (removed mentor_id as column doesn't exist)
+            $student->scholarships()->attach($request->scholarship_id);
+
+            // Create admin alert for new scholarship application
+            $scholarship = \App\Models\Scholarship::find($request->scholarship_id);
+            \App\Models\AdminAlert::create([
+                'student_id' => $student->id,
+                'alert_type' => 'NEW_APPLICATION',
+                'priority' => 'MEDIUM',
+                'title' => 'New Scholarship Application',
+                'message' => "Student {$student->name} has applied for {$scholarship->scholarship_title}. Review application for approval.",
+                'action_required' => true,
+                'deadline' => now()->addDays(7)
             ]);
 
             return redirect()->route('student_account')->with('success', 'Scholarship Application submitted successfully. We will contact you soon.Please add a valid account if you did not add.');

@@ -250,9 +250,9 @@
                     @include('include.messages')
 
                     <div class="account-details">
-                        <form class="basic-info needs-validation" action="{{ route('store_student_information') }}"
-                            method="POST">
-                            <h4 class="text-center text-danger">Please provide the below information to Create your profile
+                        <form class="basic-info needs-validation" action="{{ $student_data ? route('student_update') : route('store_student_information') }}"
+                            method="POST" id="student-profile-form">
+                            <h4 class="text-center text-danger">Please provide the below information to {{ $student_data ? 'Update' : 'Create' }} your profile
                             </h4>
                             <hr>
                             <!-- Progress bar -->
@@ -270,6 +270,9 @@
                             <div class="form-step form-step-active">
                                 <h3>Basic Information</h3>
                                 <input type="hidden" name="user_id" value="{{ auth()->user()->id }}">
+                                @if($student_data)
+                                    <input type="hidden" name="student_id" value="{{ $student_data->id }}">
+                                @endif
 
                                 <div class="row">
                                     <div class="col-md-6">
@@ -277,7 +280,7 @@
                                             <label>Your Full Name <span
                                                     class="text-danger font-weight-bold">*</span></label>
                                             <input type="text" name="name" class="form-control"
-                                                placeholder="Your Name" value="{{ auth()->user()->name }}" required>
+                                                placeholder="Your Name" value="{{ $student_data->name ?? auth()->user()->name }}" required>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -320,7 +323,7 @@
                                         <div class="form-group">
                                             <label>Mother's Name <span class="text-danger font-weight-bold">*</span></label>
                                             <input type="text" name="mother_name" class="form-control"
-                                                placeholder="Your Mother's Profession" required>
+                                                placeholder="Your Mother's Name" required>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -328,7 +331,7 @@
                                             <label>Mother's Profession <span
                                                     class="text-danger font-weight-bold">*</span></label>
                                             <input type="text" name="mother_profession" class="form-control"
-                                                placeholder="Your Mother's Name" required>
+                                                placeholder="Your Mother's Profession" required>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -443,7 +446,7 @@
                                             <label>Marks/GPA/CGPA <span
                                                     class="text-danger font-weight-bold">*</span></label>
                                             <input type="number" step=0.01 name="marks_cgpa" class="form-control"
-                                                placeholder="Current Marks/GPA/CGPA">
+                                                placeholder="Current Marks/GPA/CGPA" required>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -759,7 +762,7 @@
                                 <div class="btns-group">
                                     <a class="button1 btn-prev width-50 ml-auto"
                                         style="vertical-align:middle"><span>Previous </span></a>
-                                    <button class="button2" style="vertical-align:middle"><span>Update</span></button>
+                                    <button type="submit" class="button2" style="vertical-align:middle"><span>{{ $student_data ? 'Update' : 'Submit' }}</span></button>
                                 </div>
                             </div>
                         </form>
@@ -858,6 +861,25 @@
         });
     </script>
     <script>
+        // Debug form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('student-profile-form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    console.log('✅ Form submitting...');
+                    console.log('📍 Action:', form.action);
+                    console.log('📝 Method:', form.method);
+                    
+                    // Log form data
+                    const formData = new FormData(form);
+                    console.log('📦 Form Data:');
+                    for (let [key, value] of formData.entries()) {
+                        if (value) console.log(`  ${key}: ${value}`);
+                    }
+                });
+            }
+        });
+    
         const prevBtns = document.querySelectorAll(".btn-prev");
         const nextBtns = document.querySelectorAll(".btn-next");
         const progress = document.getElementById("progress");
@@ -865,9 +887,13 @@
         const progressSteps = document.querySelectorAll(".progress-step");
 
         let formStepsNum = 0;
+        
+        // Initialize: enable first step fields on page load
+        updateFormSteps();
 
         nextBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
                 formStepsNum++;
                 updateFormSteps();
                 updateProgressbar();
@@ -875,7 +901,8 @@
         });
 
         prevBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
                 formStepsNum--;
                 updateFormSteps();
                 updateProgressbar();
@@ -886,9 +913,25 @@
             formSteps.forEach((formStep) => {
                 formStep.classList.contains("form-step-active") &&
                     formStep.classList.remove("form-step-active");
+                
+                // Remove 'required' attribute from ALL inputs in hidden steps
+                const inputs = formStep.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    // Store original required state
+                    if (input.hasAttribute('required')) {
+                        input.setAttribute('data-was-required', 'true');
+                    }
+                    input.removeAttribute('required');
+                });
             });
 
             formSteps[formStepsNum].classList.add("form-step-active");
+            
+            // Restore 'required' attribute ONLY for active step
+            const activeInputs = formSteps[formStepsNum].querySelectorAll('input[data-was-required], select[data-was-required], textarea[data-was-required]');
+            activeInputs.forEach(input => {
+                input.setAttribute('required', 'required');
+            });
         }
 
         function updateProgressbar() {
@@ -902,8 +945,10 @@
 
             const progressActive = document.querySelectorAll(".progress-step-active");
 
-            progress.style.width =
-                ((progressActive.length - 1) / (progressSteps.length - 1)) * 100 + "%";
+            if (progress) {
+                progress.style.width =
+                    ((progressActive.length - 1) / (progressSteps.length - 1)) * 100 + "%";
+            }
         }
     </script>
 @endsection

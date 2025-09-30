@@ -150,14 +150,14 @@
                                         <input type="hidden" name="scholarship_id" value="{{ $scholarship->id }}">
                                         
                                         <div class="form-group mb-3">
-                                            <label for="mentor_id" class="form-label"><strong>Select Mentor <span class="text-danger">*</span></strong></label>
-                                            <select name="mentor_id" class="form-control" required>
-                                                <option value="">Choose a mentor...</option>
+                                            <label for="mentor_id" class="form-label"><strong>Select Mentor <span class="text-muted">(Optional)</span></strong></label>
+                                            <select name="mentor_id" class="form-control">
+                                                <option value="">Choose a mentor (optional)...</option>
                                                 @foreach(\App\Models\Mentor::with('user')->get() as $mentor)
                                                     <option value="{{ $mentor->id }}">{{ $mentor->user->name ?? 'Mentor #'.$mentor->id }}</option>
                                                 @endforeach
                                             </select>
-                                            <small class="text-muted">You must select a mentor to apply for this scholarship.</small>
+                                            <small class="text-muted">You can optionally select a mentor for this scholarship application.</small>
                                         </div>
                                         
                                         <button class="default-btn ">

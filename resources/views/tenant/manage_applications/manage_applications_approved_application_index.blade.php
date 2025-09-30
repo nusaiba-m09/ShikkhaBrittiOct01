@@ -103,9 +103,10 @@
                                             <td>{{ $approved_application->account->account_title }}</td>
                                             @php
                                                 $payee = explode('\\', $approved_application->account->accountable_type);
+                                                $payeeType = end($payee); // Get the last element safely
                                             @endphp
 
-                                            <td>{{ $payee[2] }}</td>
+                                            <td>{{ $payeeType }}</td>
 
                                             <td class="no-wrap">
                                                 <a class="btn btn-primary btn-sm mb-2"

@@ -148,6 +148,15 @@
                                                     href="{{ route('manage_statement_edit', $statement->id) }}"
                                                     data-toggle="tooltip" data-placement="top" title="Edit"><i
                                                         class="fa fa-edit"></i></a>
+
+                                                <button class="btn btn-sm btn-danger" data-toggle="modal"
+                                                    data-target="#delete_statement_modal"
+                                                    data-statement_id="{{ $statement->id }}"
+                                                    data-student_name="{{ $statement->student->name }}"
+                                                    data-month="{{ $statement->month_year }}"
+                                                    title="Delete Statement">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
                                             </td>
 
                                         </tr>
@@ -182,29 +191,36 @@
     </section>
 
 
-    {{-- ------------------------change status Modal---------------------------- --}}
-    <div class="modal fade" id="status_change_modal" tabindex="-1" aria-labelledby="status_change_modal"
+    {{-- ------------------------Delete Statement Modal---------------------------- --}}
+    <div class="modal fade" id="delete_statement_modal" tabindex="-1" aria-labelledby="delete_statement_modal"
         aria-hidden="true">
         <div class="modal-dialog modal-md">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-secondary" id="status_change_modal">ATTENTION!!</h5>
-                    {{-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> --}}
+                    <h5 class="modal-title text-danger" id="delete_statement_modal">⚠️ DELETE STATEMENT</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('manage_scholarships_status_change') }}" method="POST">
+                    <form action="{{ route('manage_statement_delete') }}" method="POST">
                         @csrf
                         <div class="text-center my-3">
-                            <i class="fas fa-edit fa-4x text-warning" aria-hidden="true"></i>
+                            <i class="fas fa-trash fa-4x text-danger" aria-hidden="true"></i>
                         </div>
                         <div class="text-center display-5 font-weight-bold">
-                            update Status ?
+                            Are You Sure?
+                        </div>
+                        <div class="text-center mt-3">
+                            <p><strong>Student:</strong> <span id="delete_student_name"></span></p>
+                            <p><strong>Month:</strong> <span id="delete_month"></span></p>
+                            <p class="text-danger">This action cannot be undone!</p>
                         </div>
 
-                        <input type="hidden" id="scholarship_id_u" name="scholarship_id_u" value="">
+                        <input type="hidden" id="statement_id_delete" name="statement_id" value="">
                         <div class="modal-footer justify-content-center">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-warning">update</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-danger"><i class="fa fa-trash mr-2"></i>Delete</button>
                         </div>
                     </form>
                 </div>
@@ -216,14 +232,19 @@
 
 @section('extra_js')
     <script src="{{ asset('assets/js/jquery.nice-select.min.js') }}"></script>
-    {{-- ------------Change STATUS Script-------------- --}}
+    
+    {{-- ------------Delete Statement Script-------------- --}}
     <script>
-        $('#status_change_modal').on('show.bs.modal', function(event) {
+        $('#delete_statement_modal').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget)
-            var scholarship_id = button.data('scholarship_id_u')
-            console.log(scholarship_id);
+            var statement_id = button.data('statement_id')
+            var student_name = button.data('student_name')
+            var month = button.data('month')
+            
             var modal = $(this)
-            modal.find('.modal-body #scholarship_id_u').val(scholarship_id)
+            modal.find('.modal-body #statement_id_delete').val(statement_id)
+            modal.find('.modal-body #delete_student_name').text(student_name)
+            modal.find('.modal-body #delete_month').text(month)
         })
     </script>
 

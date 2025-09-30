@@ -48,13 +48,15 @@
                                     <h6><strong>Application Information</strong></h6>
                                     <p><strong>Application ID:</strong> #{{ $renewal->id }}</p>
                                     <p><strong>Academic Year:</strong> {{ $renewal->academic_year }}</p>
-                                    <p><strong>Application Date:</strong> {{ \Carbon\Carbon::parse($renewal->application_date)->format('M d, Y') }}</p>
+                                    <p><strong>Application Date:</strong> {{ \Carbon\Carbon::parse($renewal->created_at)->format('M d, Y') }}</p>
+                                    @if($renewal->review_deadline)
                                     <p><strong>Review Deadline:</strong> 
                                         {{ \Carbon\Carbon::parse($renewal->review_deadline)->format('M d, Y') }}
                                         @if($renewal->review_deadline < now() && $renewal->status === 'PENDING')
                                             <span class="badge badge-danger ml-2">OVERDUE</span>
                                         @endif
                                     </p>
+                                    @endif
                                 </div>
                                 <div class="col-md-6">
                                     <h6><strong>Renewal Details</strong></h6>
@@ -78,7 +80,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <h6><strong>Current Scholarship</strong></h6>
-                                    <p><strong>Title:</strong> {{ $renewal->current_scholarship }}</p>
+                                    <p><strong>Title:</strong> {{ $renewal->current_scholarship ?? 'Not specified' }}</p>
                                     <p><strong>Level:</strong> {{ $renewal->current_level ?? 'Not specified' }}</p>
                                 </div>
                                 @if($renewal->requested_scholarship)
@@ -90,19 +92,19 @@
                                 @endif
                             </div>
 
+                            @if($renewal->renewal_reason)
+                                <hr>
+                                <div class="alert alert-info">
+                                    <h6><strong>Renewal Reason:</strong></h6>
+                                    <p>{{ $renewal->renewal_reason }}</p>
+                                </div>
+                            @endif
+
                             @if($renewal->admin_notes)
                                 <hr>
                                 <div class="alert alert-info">
                                     <h6><strong>Admin Notes:</strong></h6>
                                     <p>{{ $renewal->admin_notes }}</p>
-                                </div>
-                            @endif
-
-                            @if($renewal->rejection_reason)
-                                <hr>
-                                <div class="alert alert-danger">
-                                    <h6><strong>Rejection Reason:</strong></h6>
-                                    <p>{{ $renewal->rejection_reason }}</p>
                                 </div>
                             @endif
 
@@ -124,11 +126,6 @@
                                         <label for="admin_notes">Admin Notes:</label>
                                         <textarea name="admin_notes" class="form-control" rows="3" 
                                                   placeholder="Provide notes about your decision..." required></textarea>
-                                    </div>
-                                    <div class="form-group" id="rejection_reason_group" style="display: none;">
-                                        <label for="rejection_reason">Rejection Reason:</label>
-                                        <textarea name="rejection_reason" class="form-control" rows="2" 
-                                                  placeholder="Specify the reason for rejection..."></textarea>
                                     </div>
                                     <div class="form-group">
                                         <button type="submit" class="btn btn-primary">
@@ -156,21 +153,18 @@
                             <p><strong>Name:</strong> {{ $renewal->student_name }}</p>
                             <p><strong>Email:</strong> {{ $renewal->student_email ?? 'Not provided' }}</p>
                             <p><strong>Phone:</strong> {{ $renewal->student_phone ?? 'Not provided' }}</p>
-                            <p><strong>Current Status:</strong> 
-                                <span class="badge badge-info">{{ $renewal->scholarship_status ?? 'ACTIVE' }}</span>
-                            </p>
                             
                             <div class="mt-3">
-                                <a href="{{ route('manage_applications_profile', $renewal->student_id) }}" 
+                                <a href="{{ route('renewals.index') }}" 
                                    class="btn btn-info btn-sm btn-block">
-                                    <i class="fas fa-eye"></i> View Full Profile
+                                    <i class="fas fa-eye"></i> Back to Renewals
                                 </a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Review History -->
-                    @if($renewal->reviewed_by_name)
+                    @if($renewal->reviewed_by)
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">
@@ -178,8 +172,10 @@
                                 </h3>
                             </div>
                             <div class="card-body">
-                                <p><strong>Reviewed by:</strong> {{ $renewal->reviewed_by_name }}</p>
+                                <p><strong>Reviewed by:</strong> User ID: {{ $renewal->reviewed_by }}</p>
+                                @if($renewal->reviewed_at)
                                 <p><strong>Reviewed at:</strong> {{ \Carbon\Carbon::parse($renewal->reviewed_at)->format('M d, Y H:i A') }}</p>
+                                @endif
                                 <p><strong>Status:</strong> 
                                     <span class="badge 
                                         @if($renewal->status === 'APPROVED') badge-success
@@ -197,24 +193,20 @@
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
-                                <i class="fas fa-cogs"></i> Quick Actions
+                                <i class="fas fa-bolt"></i> Quick Actions
                             </h3>
                         </div>
                         <div class="card-body">
-                            <a href="{{ route('renewals.index') }}" class="btn btn-secondary btn-block mb-2">
-                                <i class="fas fa-arrow-left"></i> Back to Renewals
-                            </a>
-                            
-                            @if($renewal->status === 'APPROVED')
-                                <a href="{{ route('alerts.create', ['student_id' => $renewal->student_id, 'alert_type' => 'RENEWAL_DUE']) }}" 
-                                   class="btn btn-info btn-block mb-2">
-                                    <i class="fas fa-bell"></i> Create Follow-up Alert
+                            <div class="btn-group-vertical w-100">
+                                <a href="{{ route('renewals.index') }}" class="btn btn-secondary mb-2">
+                                    <i class="fas fa-list"></i> All Renewals
                                 </a>
-                            @endif
-                            
-                            <a href="{{ route('enhanced.billing.index') }}" class="btn btn-primary btn-block">
-                                <i class="fas fa-file-invoice-dollar"></i> View Billing
-                            </a>
+                                @if($renewal->status === 'PENDING')
+                                <a href="{{ route('renewals.edit', $renewal->id) }}" class="btn btn-warning mb-2">
+                                    <i class="fas fa-edit"></i> Edit Application
+                                </a>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -226,16 +218,14 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const actionSelect = document.querySelector('select[name="action"]');
-    const rejectionGroup = document.getElementById('rejection_reason_group');
+    const rejectionReasonGroup = document.getElementById('rejection_reason_group');
     
-    if (actionSelect) {
+    if (actionSelect && rejectionReasonGroup) {
         actionSelect.addEventListener('change', function() {
             if (this.value === 'reject') {
-                rejectionGroup.style.display = 'block';
-                rejectionGroup.querySelector('textarea').setAttribute('required', 'required');
+                rejectionReasonGroup.style.display = 'block';
             } else {
-                rejectionGroup.style.display = 'none';
-                rejectionGroup.querySelector('textarea').removeAttribute('required');
+                rejectionReasonGroup.style.display = 'none';
             }
         });
     }

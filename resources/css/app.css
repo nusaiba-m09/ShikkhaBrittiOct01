@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom vintage theme styles */
+@layer components {
+    .vintage-header { 
+        @apply border-b-2 border-vintage-border mb-8 pb-4;
+    }
+    
+    .vintage-footer { 
+        @apply border-t-2 border-vintage-border mt-8 pt-4;
+    }
+    
+    .vintage-table th { 
+        @apply bg-vintage-table-header text-vintage-accent;
+    }
+    
+    .vintage-table tr:nth-child(even) { 
+        @apply bg-vintage-table-row;
+    }
+    
+    .download-btn {
+        @apply bg-vintage-accent hover:bg-opacity-80 transition-all duration-300;
+    }
+}

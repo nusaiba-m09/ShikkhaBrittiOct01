@@ -181,7 +181,19 @@
             @if ($student_data)
                 <p class="fw-bold">Student ID: {{ $student_data->sid }}</p>
             @endif
-            <p class="pt-2">Scholarship Candidate</p>
+            <p class="pt-2">
+                @if(auth()->user()->hasRole('Committee Member'))
+                    Committee Member
+                @elseif(auth()->user()->hasRole('SUPER_ADMIN'))
+                    Super Admin
+                @elseif(auth()->user()->hasRole('TENANT'))
+                    Tenant Admin
+                @elseif(auth()->user()->hasRole('MENTOR'))
+                    Mentor
+                @else
+                    Scholarship Candidate
+                @endif
+            </p>
 
         </div>
         <ul>
@@ -193,13 +205,22 @@
                 </a>
             </li>
             @auth
+            @if (isset($student_data) && $student_data)
             <li>
-                <a href="{{ route('student_profile', auth()->user()->id) }}"
+                <a href="{{ route('student_profile', ['student_id' => $student_data->id]) }}"
                     class="{{ \Request::route()->getName() == 'student_profile' ? 'active' : '' }}">
                     <i class='bx bx-user'></i>
                     My Profile
                 </a>
             </li>
+            @else
+            <li>
+                <a href="{{ route('student_profile_create') }}">
+                    <i class='bx bx-user'></i>
+                    Create Profile
+                </a>
+            </li>
+            @endif
             @endauth
             @role('STUDENT')
                 @if (isset($student_data) && $student_data)
@@ -223,6 +244,14 @@
                         class="{{ \Request::route()->getName() == 'student_applications_index' ? 'active' : '' }}">
                         <i class='bx bx-briefcase'></i>
                         Applied Scholarships
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('student.renewals.index') }}"
+                        class="{{ \Request::route()->getName() == 'student.renewals.index' ? 'active' : '' }}">
+                        <i class='bx bx-refresh'></i>
+                        My Renewals
                     </a>
                 </li>
 

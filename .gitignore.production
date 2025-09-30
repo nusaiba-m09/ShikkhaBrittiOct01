@@ -1,0 +1,83 @@
+# Laravel Production Deployment .gitignore
+# This is a production-ready .gitignore for cPanel deployment
+
+/vendor/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Laravel 4 specific
+bootstrap/compiled.php
+app/storage/
+
+# Laravel 5 & Lumen specific
+public/storage
+public/hot
+
+# Laravel 5 & Lumen specific with changed public path
+public_html/storage
+public_html/hot
+
+storage/*.key
+.env
+Homestead.yaml
+Homestead.json
+/.vagrant
+.phpunit.result.cache
+
+# Local development files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Backup files (except deployment database backup)
+*_backup_*.sql
+*_backup_*.sql.gz
+BACKUP_SUMMARY_*.md
+
+# Keep only deployment database backup
+!shikkha_britti_db_backup_2025-09-30_01-55-58.sql
+!shikkha_britti_db_backup_2025-09-30_01-55-58.sql.gz
+!BACKUP_SUMMARY_2025-09-30_01-55-58.md
+
+# Deployment files
+CPANEL_DEPLOYMENT_GUIDE.md
+COMMITTEE_MEMBER_*.md
+
+# Python scripts (not needed for production)
+*.py
+
+# Excel files (not needed for production, except deployment data)
+*.xlsx
+*.csv
+!active_student_credentials_20250929_205025.xlsx
+
+# PDF files (not needed for production)
+*.pdf
+
+# Temporary deployment scripts
+create_*.php
+fix_*.php
+migrate_*.php
+generate_*.php

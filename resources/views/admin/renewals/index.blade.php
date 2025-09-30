@@ -22,7 +22,7 @@
         <div class="container-fluid">
             <!-- Renewal Statistics -->
             <div class="row">
-                <div class="col-lg-3 col-6">
+                <div class="col-lg-4 col-6">
                     <div class="small-box bg-warning">
                         <div class="inner">
                             <h3>{{ $summary['pending'] }}</h3>
@@ -33,7 +33,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-6">
+                <div class="col-lg-4 col-6">
                     <div class="small-box bg-success">
                         <div class="inner">
                             <h3>{{ $summary['approved'] }}</h3>
@@ -44,7 +44,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-6">
+                <div class="col-lg-4 col-6">
                     <div class="small-box bg-danger">
                         <div class="inner">
                             <h3>{{ $summary['rejected'] }}</h3>
@@ -55,37 +55,16 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-6">
-                    <div class="small-box bg-info">
-                        <div class="inner">
-                            <h3>{{ $summary['overdue'] }}</h3>
-                            <p>Overdue Reviews</p>
-                        </div>
-                        <div class="icon">
-                            <i class="fas fa-exclamation-triangle"></i>
-                        </div>
-                    </div>
-                </div>
             </div>
 
-            <!-- Filters -->
-            <div class="row">
-                <div class="col-12">
+            <!-- Filter and Actions -->
+            <div class="row mb-3">
+                <div class="col-md-8">
                     <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">
-                                <i class="fas fa-filter"></i> Filters
-                            </h3>
-                            <div class="card-tools">
-                                <a href="{{ route('renewals.create') }}" class="btn btn-primary btn-sm">
-                                    <i class="fas fa-plus"></i> Create Renewal Application
-                                </a>
-                            </div>
-                        </div>
                         <div class="card-body">
                             <form method="GET" action="{{ route('renewals.index') }}" class="form-inline">
                                 <div class="form-group mr-3">
-                                    <label for="status" class="mr-2">Status:</label>
+                                    <label for="status" class="mr-2">Filter by Status:</label>
                                     <select name="status" class="form-control">
                                         <option value="">All Statuses</option>
                                         <option value="PENDING" {{ request('status') === 'PENDING' ? 'selected' : '' }}>Pending</option>
@@ -94,13 +73,24 @@
                                         <option value="REQUIRES_DOCUMENTS" {{ request('status') === 'REQUIRES_DOCUMENTS' ? 'selected' : '' }}>Requires Documents</option>
                                     </select>
                                 </div>
-                                <button type="submit" class="btn btn-secondary">
-                                    <i class="fas fa-search"></i> Filter
+                                <button type="submit" class="btn btn-primary mr-2">
+                                    <i class="fas fa-filter"></i> Filter
                                 </button>
                                 <a href="{{ route('renewals.index') }}" class="btn btn-outline-secondary ml-2">
                                     <i class="fas fa-times"></i> Clear
                                 </a>
                             </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6><strong>Create Renewal Application</strong></h6>
+                            <a href="{{ route('renewals.create_form') }}" class="btn btn-primary btn-block">
+                                <i class="fas fa-plus"></i> Create New Renewal
+                            </a>
+                            <small class="text-muted">Select from existing students to create renewal applications for scholarship continuation or upgrades.</small>
                         </div>
                     </div>
                 </div>
@@ -116,6 +106,12 @@
                             </h3>
                         </div>
                         <div class="card-body">
+                            @if(isset($message))
+                                <div class="alert alert-info text-center">
+                                    <i class="fas fa-info-circle"></i> {{ $message }}
+                                </div>
+                            @endif
+                            
                             @if($renewals->count() > 0)
                                 <div class="table-responsive">
                                     <table class="table table-bordered table-striped">
@@ -123,30 +119,23 @@
                                             <tr>
                                                 <th>Student</th>
                                                 <th>Current Scholarship</th>
-                                                <th>Renewal Type</th>
-                                                <th>Current Amount</th>
-                                                <th>Requested Amount</th>
+                                                <th>Level</th>
+                                                <th>Class/Degree</th>
                                                 <th>Status</th>
-                                                <th>Review Deadline</th>
-                                                <th>Reviewed By</th>
+                                                <th>Created Date</th>
                                                 <th>Actions</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @foreach($renewals as $renewal)
-                                                <tr class="{{ $renewal->review_deadline < now() && $renewal->status === 'PENDING' ? 'table-warning' : '' }}">
+                                                <tr>
                                                     <td>
                                                         <strong>{{ $renewal->student_name }}</strong><br>
                                                         <small class="text-muted">{{ $renewal->student_phone }}</small>
                                                     </td>
                                                     <td>{{ $renewal->current_scholarship }}</td>
-                                                    <td>
-                                                        <span class="badge badge-info">
-                                                            {{ str_replace('_', ' ', $renewal->renewal_type) }}
-                                                        </span>
-                                                    </td>
-                                                    <td>{{ number_format($renewal->current_amount, 2) }} BDT</td>
-                                                    <td>{{ number_format($renewal->requested_amount, 2) }} BDT</td>
+                                                    <td>{{ $renewal->level ?? 'N/A' }}</td>
+                                                    <td>{{ $renewal->class_degree ?? 'N/A' }}</td>
                                                     <td>
                                                         <span class="badge 
                                                             @if($renewal->status === 'PENDING') badge-warning
@@ -159,13 +148,7 @@
                                                             {{ str_replace('_', ' ', $renewal->status) }}
                                                         </span>
                                                     </td>
-                                                    <td>
-                                                        {{ \Carbon\Carbon::parse($renewal->review_deadline)->format('M d, Y') }}
-                                                        @if($renewal->review_deadline < now() && $renewal->status === 'PENDING')
-                                                            <br><small class="text-danger">OVERDUE</small>
-                                                        @endif
-                                                    </td>
-                                                    <td>{{ $renewal->reviewed_by_name ?? 'Not reviewed' }}</td>
+                                                    <td>{{ $renewal->created_at ? \Carbon\Carbon::parse($renewal->created_at)->format('M d, Y') : 'N/A' }}</td>
                                                     <td>
                                                         <a href="{{ route('renewals.show', $renewal->id) }}" 
                                                            class="btn btn-info btn-sm">
@@ -191,7 +174,13 @@
                                 <div class="text-center py-4">
                                     <i class="fas fa-sync-alt fa-3x text-muted mb-3"></i>
                                     <h5 class="text-muted">No renewal applications found</h5>
-                                    <p class="text-muted">No renewal applications match your current filter criteria.</p>
+                                    <p class="text-muted">
+                                        @if(isset($message))
+                                            {{ $message }}
+                                        @else
+                                            No renewal applications match your current filter criteria.
+                                        @endif
+                                    </p>
                                 </div>
                             @endif
                         </div>

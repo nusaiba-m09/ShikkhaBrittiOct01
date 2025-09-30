@@ -193,6 +193,14 @@
 
                     <div class="candidate-info-text candidate-education">
                         <h3><i class='bx bx-book-reader candidate-heading'></i> Educational Information</h3>
+                        
+                        @if($academic_data->level === 'Not provided')
+                        <div class="alert alert-info">
+                            <p><strong>Educational information not provided yet.</strong></p>
+                            <p>Please <a href="{{ route('student_edit', ['student_id' => $student_data->id]) }}" class="btn btn-primary btn-sm">Edit Profile</a> to add your academic details.</p>
+                        </div>
+                        @endif
+                        
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="education-info">

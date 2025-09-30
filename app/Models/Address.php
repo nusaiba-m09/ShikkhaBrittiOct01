@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Address extends Model
 {
     // use HasFactory;
+    
+    protected $table = 'addresses';
+    
+    protected $fillable = [
+        'addressable_id', 'addressable_type', 'division', 'district',
+        'upazila', 'area', 'address_type', 'same_as_present', 'status'
+    ];
+    
     public function addressable()
     {
         return $this->morphTo();

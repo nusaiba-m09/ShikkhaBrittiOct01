@@ -40,7 +40,7 @@
                                                 <option value="">Select Student...</option>
                                                 @foreach($students as $student)
                                                     <option value="{{ $student->id }}" {{ old('student_id') == $student->id ? 'selected' : '' }}>
-                                                        {{ $student->name }} ({{ $student->user->email ?? 'No email' }})
+                                                        {{ $student->name }} - {{ $student->scholarship_title }} ({{ $student->level }}) - {{ number_format($student->approved_amount, 2) }} BDT
                                                     </option>
                                                 @endforeach
                                             </select>

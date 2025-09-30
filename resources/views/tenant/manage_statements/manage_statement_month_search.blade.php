@@ -52,6 +52,7 @@
                                 <label for="scholarship">Select Scholarship<span class="text-danger">*</span></label>
                                 <select class="form-control" name="scholarship_id" id="scholarship" required>
                                     <option value="">SELECT</option>
+                                    <option value="ALL">All Scholarships</option>
                                     @forelse ($scholarships as $scholarship)
                                         <option value="{{ $scholarship->id }}">{{ $scholarship->scholarship_title }}
                                         </option>
@@ -65,6 +66,21 @@
                                 <label>Month & Year<span class="text-danger">*</span></label>
                                 <input type="text" name="month_year" id="for_month" class="form-control"
                                     placeholder="yyyy-mm-dd" required>
+                            </div>
+
+                            <!-- Optional fields for additional costs -->
+                            <div class="form-group">
+                                <label>Office Rent (Optional)</label>
+                                <input type="number" name="office_rent" class="form-control" 
+                                    placeholder="Enter office rent amount" step="0.01" min="0">
+                                <small class="form-text text-muted">Leave blank if not applicable</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Coordinator Salary (Optional)</label>
+                                <input type="number" name="coordinator_salary" class="form-control" 
+                                    placeholder="Enter coordinator salary amount" step="0.01" min="0">
+                                <small class="form-text text-muted">Leave blank if not applicable</small>
                             </div>
                        
                         </div>

@@ -83,15 +83,15 @@
                     </li>
                 @endcan
                 {{-- @can('admin-can', 'tenant-can') --}}
-                @role('SUPER_ADMIN|TENANT')
+                @role('SUPER_ADMIN|TENANT|Committee Member')
                 <li class="nav-item">
                     <a href="{{ route('alerts.index') }}" class="nav-link">
                         <i class="nav-icon fas fa-bell"></i>
                         <p>
                             Admin Alerts
-                            @if(\App\Models\AdminAlert::pending()->count() > 0)
+                            {{-- @if(\App\Models\AdminAlert::pending()->count() > 0)
                                 <span class="badge badge-danger navbar-badge">{{ \App\Models\AdminAlert::pending()->count() }}</span>
-                            @endif
+                            @endif --}}
                         </p>
                     </a>
                 </li>
@@ -124,9 +124,17 @@
                         <i class="nav-icon fas fa-sync-alt"></i>
                         <p>
                             Renewal Management
-                            @if(\DB::table('scholarship_renewals')->where('status', 'PENDING')->count() > 0)
+                            {{-- @if(\DB::table('scholarship_renewals')->where('status', 'PENDING')->count() > 0)
                                 <span class="badge badge-warning navbar-badge">{{\DB::table('scholarship_renewals')->where('status', 'PENDING')->count()}}</span>
-                            @endif
+                            @endif --}}
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('scholarship-adjustments.index') }}" class="nav-link">
+                        <i class="nav-icon fas fa-adjust"></i>
+                        <p>
+                            Scholarship Adjustments
                         </p>
                     </a>
                 </li>
@@ -200,6 +208,12 @@
                             <a href="{{ route('enhanced.billing.index') }}" class="nav-link">
                                 <i class="far fa-circle nav-icon text-info"></i>
                                 <p>Enhanced Billing</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('consolidated_bill_form') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-danger"></i>
+                                <p>Consolidated Monthly Bill</p>
                             </a>
                         </li>
                     </ul>

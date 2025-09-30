@@ -9,6 +9,16 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     // use HasFactory;
+    
+    protected $table = 'students';
+    
+    protected $fillable = [
+        'user_id', 'sid', 'name', 'email', 'phone', 'dob', 'gender',
+        'father_name', 'father_profession', 'mother_name', 'mother_profession',
+        'siblings', 'family_income', 'income_source', 'other_scholarship',
+        'reason', 'reference_name', 'reference_profession', 'reference_phone',
+        'current_academic_level', 'scholarship_status', 'same_as_parmanent'
+    ];
 
     public function address()
     {
@@ -72,9 +82,19 @@ class Student extends Model
         return $this->hasMany(MonthlyStatement::class);
     }
 
+    public function approvedApplications()
+    {
+        return $this->hasMany(ApprovedApplication::class);
+    }
+
     public function academic_milestones()
     {
         return $this->hasMany(AcademicMilestone::class);
+    }
+
+    public function coordinator()
+    {
+        return $this->belongsTo(Coordinator::class);
     }
 
 

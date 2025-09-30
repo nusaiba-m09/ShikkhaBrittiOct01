@@ -271,7 +271,7 @@
                             <div class="form-step form-step-active">
                                 <h3>Basic Information</h3>
                                 <input type="hidden" name="student_id" value="{{ $student_data->id }}">
-                                <input type="hidden" name="degrees_id" value="{{ $academic_data->id }}">
+                                <input type="hidden" name="degrees_id" value="{{ $academic_data->id ?? '' }}">
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -695,9 +695,23 @@
                                                         class="text-danger font-weight-bold">*</span></label>
                                                 <select class="form-control" id="division_present"
                                                     name="division_present" required>
-                                                    <option selected="selected" name="division_present">
-                                                        {{ $present->division }}</option>
+                                                    <option value="">Please select division</option>
+                                                    @if(isset($present->division))
+                                                        <option value="{{ $present->division }}" selected>{{ $present->division }}</option>
+                                                    @endif
+                                                    <!-- JavaScript will populate all options and maintain current value -->
                                                 </select>
+                                                <script>
+                                                    // Set selected value after JavaScript loads options
+                                                    document.addEventListener('DOMContentLoaded', function() {
+                                                        setTimeout(function() {
+                                                            var divisionSelect = document.getElementById('division_present');
+                                                            if (divisionSelect) {
+                                                                divisionSelect.value = '{{ $present->division }}';
+                                                            }
+                                                        }, 50);
+                                                    });
+                                                </script>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -706,8 +720,23 @@
                                                         class="text-danger font-weight-bold">*</span></label>
                                                 <select class="form-control" id="district_present"
                                                     name="district_present" required>
-                                                    <option selected="selected">{{ $present->district }}</option>
+                                                    <option value="">Please select district</option>
+                                                    @if(isset($present->district))
+                                                        <option value="{{ $present->district }}" selected>{{ $present->district }}</option>
+                                                    @endif
+                                                    <!-- JavaScript will populate options and select current value -->
                                                 </select>
+                                                <script>
+                                                    // Set selected value after JavaScript loads options
+                                                    document.addEventListener('DOMContentLoaded', function() {
+                                                        setTimeout(function() {
+                                                            var districtSelect = document.getElementById('district_present');
+                                                            if (districtSelect) {
+                                                                districtSelect.value = '{{ $present->district }}';
+                                                            }
+                                                        }, 100);
+                                                    });
+                                                </script>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -715,8 +744,23 @@
                                                 <label>Upazila: <span class="text-danger font-weight-bold">*</span></label>
                                                 <select class="form-control" id="upazila_present" name="upazila_present"
                                                     required>
-                                                    <option selected="selected">{{ $present->upazila }}</option>
+                                                    <option value="">Please select upazila</option>
+                                                    @if(isset($present->upazila))
+                                                        <option value="{{ $present->upazila }}" selected>{{ $present->upazila }}</option>
+                                                    @endif
+                                                    <!-- JavaScript will populate options and select current value -->
                                                 </select>
+                                                <script>
+                                                    // Set selected value after JavaScript loads options
+                                                    document.addEventListener('DOMContentLoaded', function() {
+                                                        setTimeout(function() {
+                                                            var upazilaSelect = document.getElementById('upazila_present');
+                                                            if (upazilaSelect) {
+                                                                upazilaSelect.value = '{{ $present->upazila }}';
+                                                            }
+                                                        }, 150);
+                                                    });
+                                                </script>
                                             </div>
                                         </div>
 
@@ -767,9 +811,19 @@
                                                     <label>Division:</label>
                                                     <select class="form-control" name="division_permanent"
                                                         id="division_permanent">
-                                                        <option selected="selected" name="division_permanent">
-                                                            {{ $permanent->division }}</option>
+                                                        <option value="">Please select division</option>
+                                                        <!-- JavaScript will populate options and select current value -->
                                                     </select>
+                                                    <script>
+                                                        document.addEventListener('DOMContentLoaded', function() {
+                                                            setTimeout(function() {
+                                                                var divisionSelect = document.getElementById('division_permanent');
+                                                                if (divisionSelect) {
+                                                                    divisionSelect.value = '{{ $permanent->division }}';
+                                                                }
+                                                            }, 100);
+                                                        });
+                                                    </script>
                                                 </div>
                                             </div>
                                             <div class="col-md-6" id="district_check">
@@ -777,8 +831,19 @@
                                                     <label>District:</label>
                                                     <select class="form-control" name="district_permanent"
                                                         id="district_permanent">
-                                                        <option selected="selected">{{ $permanent->district }}</option>
+                                                        <option value="">Please select district</option>
+                                                        <!-- JavaScript will populate options and select current value -->
                                                     </select>
+                                                    <script>
+                                                        document.addEventListener('DOMContentLoaded', function() {
+                                                            setTimeout(function() {
+                                                                var districtSelect = document.getElementById('district_permanent');
+                                                                if (districtSelect) {
+                                                                    districtSelect.value = '{{ $permanent->district }}';
+                                                                }
+                                                            }, 200);
+                                                        });
+                                                    </script>
                                                 </div>
                                             </div>
                                             <div class="col-md-6" id="upazila_check">
@@ -786,8 +851,19 @@
                                                     <label>Upazila:</label>
                                                     <select class="form-control" name="upazila_permanent"
                                                         id="upazila_permanent">
-                                                        <option selected="selected">{{ $permanent->upazila }}</option>
+                                                        <option value="">Please select upazila</option>
+                                                        <!-- JavaScript will populate options and select current value -->
                                                     </select>
+                                                    <script>
+                                                        document.addEventListener('DOMContentLoaded', function() {
+                                                            setTimeout(function() {
+                                                                var upazilaSelect = document.getElementById('upazila_permanent');
+                                                                if (upazilaSelect) {
+                                                                    upazilaSelect.value = '{{ $permanent->upazila }}';
+                                                                }
+                                                            }, 300);
+                                                        });
+                                                    </script>
                                                 </div>
                                             </div>
                                             <div class="col-md-6" id="area_check">
@@ -851,9 +927,55 @@
 
                                 <div class="btns-group">
                                     <a class="button1 btn-prev width-50 ml-auto" style="vertical-align:middle"><span>Previous </span></a>
-                                    <button class="button2" style="vertical-align:middle"><span>Update</span></button>
                                 </div>
                             </div>
+                            
+                            <!-- Submit button moved outside form-steps so it's always visible -->
+                            <div class="row mt-5 mb-4">
+                                <div class="col-md-12 text-center">
+                                    <button type="submit" class="account-btn" id="updateBtn" style="padding: 15px 50px; font-size: 18px; font-weight: 600; min-width: 200px;">
+                                        Update Information
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <script>
+                                // Ensure form submission works properly with dropdown values
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    var updateBtn = document.getElementById('updateBtn');
+                                    if (updateBtn) {
+                                        updateBtn.addEventListener('click', function(e) {
+                                            console.log('Update button clicked - checking form values');
+                                            
+                                            // Check dropdown values before submission
+                                            var divisionPresent = document.getElementById('division_present');
+                                            var districtPresent = document.getElementById('district_present');
+                                            var upazilaPresent = document.getElementById('upazila_present');
+                                            
+                                            // Log current values for debugging
+                                            console.log('Division:', divisionPresent ? divisionPresent.value : 'not found');
+                                            console.log('District:', districtPresent ? districtPresent.value : 'not found');
+                                            console.log('Upazila:', upazilaPresent ? upazilaPresent.value : 'not found');
+                                            
+                                            // Ensure values are set (fallback)
+                                            if (divisionPresent && !divisionPresent.value) {
+                                                divisionPresent.value = '{{ $addresses_present->first()->division ?? "" }}';
+                                                console.log('Set division fallback');
+                                            }
+                                            if (districtPresent && !districtPresent.value) {
+                                                districtPresent.value = '{{ $addresses_present->first()->district ?? "" }}';
+                                                console.log('Set district fallback');
+                                            }
+                                            if (upazilaPresent && !upazilaPresent.value) {
+                                                upazilaPresent.value = '{{ $addresses_present->first()->upazila ?? "" }}';
+                                                console.log('Set upazila fallback');
+                                            }
+                                            
+                                            // Form will submit normally since we didn't preventDefault()
+                                        });
+                                    }
+                                });
+                            </script>
                         </form>
                     </div>
                 </div>
@@ -885,9 +1007,13 @@
         const progressSteps = document.querySelectorAll(".progress-step");
 
         let formStepsNum = 0;
+        
+        // Initialize: enable first step fields on page load
+        updateFormSteps();
 
         nextBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
                 formStepsNum++;
                 updateFormSteps();
                 updateProgressbar();
@@ -895,7 +1021,8 @@
         });
 
         prevBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
                 formStepsNum--;
                 updateFormSteps();
                 updateProgressbar();
@@ -906,9 +1033,25 @@
             formSteps.forEach((formStep) => {
                 formStep.classList.contains("form-step-active") &&
                     formStep.classList.remove("form-step-active");
+                
+                // Remove 'required' attribute from ALL inputs in hidden steps
+                const inputs = formStep.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    // Store original required state
+                    if (input.hasAttribute('required')) {
+                        input.setAttribute('data-was-required', 'true');
+                    }
+                    input.removeAttribute('required');
+                });
             });
 
             formSteps[formStepsNum].classList.add("form-step-active");
+            
+            // Restore 'required' attribute ONLY for active step
+            const activeInputs = formSteps[formStepsNum].querySelectorAll('input[data-was-required], select[data-was-required], textarea[data-was-required]');
+            activeInputs.forEach(input => {
+                input.setAttribute('required', 'required');
+            });
         }
 
         function updateProgressbar() {

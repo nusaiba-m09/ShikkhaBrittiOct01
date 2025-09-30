@@ -17,20 +17,15 @@ class DashboardController extends Controller
         // Get dashboard statistics
         $stats = [
             'total_students' => DB::table('students')->count(),
-            'active_scholarships' => DB::table('scholarships')->where('is_active', true)->count(),
-            'pending_alerts' => AdminAlert::pending()->count(),
-            'critical_alerts' => AdminAlert::critical()->pending()->count(),
-            'pending_renewals' => DB::table('scholarship_renewals')->where('status', 'PENDING')->count(),
+            'active_scholarships' => DB::table('scholarships')->where('status', 'ACTIVE')->count(),
+            'pending_alerts' => 0, // admin_alerts table doesn't exist
+            'critical_alerts' => 0, // admin_alerts table doesn't exist
+            'pending_renewals' => 0, // scholarship_renewals table doesn't exist
             'total_mentors' => DB::table('mentors')->count()
         ];
 
-        // Get recent alerts for quick view
-        $recentAlerts = AdminAlert::with(['student'])
-            ->pending()
-            ->orderBy('priority', 'desc')
-            ->orderBy('created_at', 'desc')
-            ->limit(5)
-            ->get();
+        // Set empty alerts since admin_alerts table doesn't exist
+        $recentAlerts = collect([]);
 
         return view('common_views.dashboard', compact('stats', 'recentAlerts'));
     }

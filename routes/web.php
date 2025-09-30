@@ -122,6 +122,15 @@ Route::GET('/manage-scholarships-details/{scholarship_id}', [TenantScholarshipCo
 
 /*
 -----------------------------------------------------------
+ ==== Manage Scholarship Adjustments starts Here  ===
+-----------------------------------------------------------
+*/
+Route::resource('admin/scholarship-adjustments', App\Http\Controllers\Admin\ScholarshipAdjustmentController::class)->middleware('auth');
+Route::GET('/admin/scholarship-adjustments/{scholarship_id}/students', [App\Http\Controllers\Admin\ScholarshipAdjustmentController::class, 'getStudentsForScholarship'])->name('admin.scholarship_adjustments.students')->middleware('auth');
+
+
+/*
+-----------------------------------------------------------
  ==== Manage Applications starts Here  ===
 -----------------------------------------------------------
 */
@@ -139,6 +148,23 @@ Route::POST('/manage-applications-approved-delete', [ManageApplicationController
 Route::GET('/manage-applications-profile/{student_id}', [ManageApplicationController::class, 'show_profile'])->name('manage_applications_profile')->middleware('auth');
 Route::GET('/manage-applications-approved-edit/{approved_app_id}', [ManageApplicationController::class, 'edit'])->name('manage_applications_approved_edit')->middleware('auth');
 Route::POST('/manage-applications-approved-update', [ManageApplicationController::class, 'update'])->name('manage_applications_approved_update')->middleware('auth');
+
+/*
+-----------------------------------------------------------
+ ==== CSV Import for Scholarship Applicants  ===
+-----------------------------------------------------------
+*/
+Route::GET('/csv-import', [App\Http\Controllers\Tenant\CsvImportController::class, 'index'])->name('csv_import.index')->middleware('auth');
+Route::GET('/csv-import/template', [App\Http\Controllers\Tenant\CsvImportController::class, 'downloadTemplate'])->name('csv_import.template')->middleware('auth');
+Route::POST('/csv-import/process', [App\Http\Controllers\Tenant\CsvImportController::class, 'import'])->name('csv_import.process')->middleware('auth');
+
+/*
+-----------------------------------------------------------
+ ==== Excel Export for Student Data Analysis  ===
+-----------------------------------------------------------
+*/
+Route::GET('/excel-export', [App\Http\Controllers\Tenant\ExcelExportController::class, 'index'])->name('excel_export.index')->middleware('auth');
+Route::POST('/excel-export/process', [App\Http\Controllers\Tenant\ExcelExportController::class, 'export'])->name('excel_export.process')->middleware('auth');
 
 /*
 -----------------------------------------------------------
@@ -165,6 +191,9 @@ Route::POST('/manage-mentor-accounts-update', [ManageMentorAccountController::cl
 */
 Route::GET('/manage-monthly-statement-create', [ManageMonthlyStatementController::class, 'create'])->name('manage_monthly_statement_create')->middleware('auth');
 Route::POST('/manage-monthly-statement-store', [ManageMonthlyStatementController::class, 'store'])->name('manage_monthly_statement_store')->middleware('auth');
+Route::POST('/manage-monthly-statement-bulk-store', [ManageMonthlyStatementController::class, 'bulkStore'])->name('manage_monthly_statement_bulk_store')->middleware('auth');
+Route::POST('/manage-monthly-statement-delete', [ManageMonthlyStatementController::class, 'delete'])->name('manage_statement_delete')->middleware('auth');
+Route::POST('/manage-monthly-statement-bulk-delete', [ManageMonthlyStatementController::class, 'bulkDelete'])->name('manage_statement_bulk_delete')->middleware('auth');
 Route::GET('/manage-monthly-statement-index', [ManageMonthlyStatementController::class, 'index'])->name('manage_monthly_statement_index')->middleware('auth');
 Route::GET('/manage-monthly-statement-show/{scholarship_id}', [ManageMonthlyStatementController::class, 'show'])->name('manage_statement_show')->middleware('auth');
 Route::GET('/manage-monthly-statement/{statement_id}/edit', [ManageMonthlyStatementController::class, 'edit'])->name('manage_statement_edit')->middleware('auth');
@@ -175,7 +204,12 @@ Route::POST('/manage-monthly-statement-search-show', [ManageMonthlyStatementCont
 Route::POST('/manage-monthly-statement-payment-status-change', [ManageMonthlyStatementController::class, 'payment_status_change'])->name('manage_statement_payment_status_change')->middleware('auth');
 
 Route::POST('/manage-monthly-statement-date-search', [ManageMonthlyStatementController::class, 'date_range_search'])->name('manage_monthly_statement_date_search')->middleware('auth');
+Route::match(['GET', 'POST'], '/manage-monthly-statement-generate-pdf', [ManageMonthlyStatementController::class, 'generateCustomPDF'])->name('manage_monthly_statement_generate_pdf')->middleware('auth');
+Route::get('/manage-monthly-statement-html2pdf', [ManageMonthlyStatementController::class, 'showHTML2PDF'])->name('manage_monthly_statement_html2pdf')->middleware('auth');
 
+// Consolidated Monthly Bill Routes
+Route::GET('/consolidated-bill-form', [ManageMonthlyStatementController::class, 'showConsolidatedBillForm'])->name('consolidated_bill_form')->middleware('auth');
+Route::POST('/consolidated-bill-generate', [ManageMonthlyStatementController::class, 'generateConsolidatedBill'])->name('consolidated_bill_generate')->middleware('auth');
 
 // send sms test
 Route::POST('/sendSingleSMS', [ManageApplicationController::class, 'sendSingleSMS'])->name('send_single_sms')->middleware('auth');
@@ -205,5 +239,10 @@ Route::POST('/enhanced-billing/{id}/status', [EnhancedBillingController::class, 
  ==== Renewal Management System  ===
 -----------------------------------------------------------
 */
-Route::resource('renewals', RenewalController::class)->middleware('auth');
+// Custom renewal routes (must come BEFORE resource route)
+Route::GET('/renewals/create-form/{student_id?}', [RenewalController::class, 'createForm'])->name('renewals.create_form')->middleware('auth');
+Route::POST('/renewals/create-renewal', [RenewalController::class, 'createRenewal'])->name('renewals.create_renewal')->middleware('auth');
 Route::POST('/renewals/{id}/process', [RenewalController::class, 'process'])->name('renewals.process')->middleware('auth');
+
+// Resource route (must come AFTER custom routes)
+Route::resource('renewals', RenewalController::class)->middleware('auth');

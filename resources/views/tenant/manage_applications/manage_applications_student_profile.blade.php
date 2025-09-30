@@ -43,7 +43,19 @@
 
                                 <div class="mt-3">
                                     <h4 class="text-bold">{{ $student_data->name }}</h4>
-                                    <p class="text-secondary mb-1">Scholarship Candidate</p>
+                                    <p class="text-secondary mb-1">
+                                        @if($user_data->hasRole('Committee Member'))
+                                            Committee Member
+                                        @elseif($user_data->hasRole('SUPER_ADMIN'))
+                                            Super Admin
+                                        @elseif($user_data->hasRole('TENANT'))
+                                            Tenant Admin
+                                        @elseif($user_data->hasRole('MENTOR'))
+                                            Mentor
+                                        @else
+                                            Scholarship Candidate
+                                        @endif
+                                    </p>
                                     <p class="text-bold text-info">Student ID: {{ $student_data->sid }}</p>
                                     {{-- <button class="btn btn-primary">Download Profile</button> --}}
                                     {{-- <button class="btn btn-outline-primary">Message</button> --}}
@@ -314,22 +326,28 @@
                                             <h5 scope="row" class="mt-2 text-info">Present Address</h5>
                                             <hr>
                                         </tr>
-                                        <tr>
-                                            <th scope="row">Division:</th>
-                                            <td>{{ $addresses_present->division }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">District:</th>
-                                            <td>{{ $addresses_present->district }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Upazila:</th>
-                                            <td>{{ $addresses_present->upazila }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Area:</th>
-                                            <td>{{ $addresses_present->area }}</td>
-                                        </tr>
+                                        @if($addresses_present)
+                                            <tr>
+                                                <th scope="row">Division:</th>
+                                                <td>{{ $addresses_present->division }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">District:</th>
+                                                <td>{{ $addresses_present->district }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Upazila:</th>
+                                                <td>{{ $addresses_present->upazila }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Area:</th>
+                                                <td>{{ $addresses_present->area }}</td>
+                                            </tr>
+                                        @else
+                                            <tr>
+                                                <td class="text-muted">No address information available</td>
+                                            </tr>
+                                        @endif
                                     </tbody>
 
                                 </table>
@@ -342,12 +360,12 @@
                                             <h5 scope="row" class="mt-2 text-info">Permanent Address</h5>
                                             <hr>
                                         </tr>
-                                        @if ($addresses_present->same_as_present == 1)
+                                        @if($addresses_present && $addresses_present->same_as_present == 1)
                                             <tr>
                                                 {{-- <th scope="row">Permanent Address:</th> --}}
                                                 <th>Same as Present Address</th>
                                             </tr>
-                                        @else
+                                        @elseif($addresses_permanent)
                                             <tr>
                                                 <th scope="row">Division:</th>
                                                 <td>{{ $addresses_permanent->division }}</td>
@@ -363,6 +381,10 @@
                                             <tr>
                                                 <th scope="row">Area:</th>
                                                 <td>{{ $addresses_permanent->area }}</td>
+                                            </tr>
+                                        @else
+                                            <tr>
+                                                <td class="text-muted">No address information available</td>
                                             </tr>
                                         @endif
                                     </tbody>

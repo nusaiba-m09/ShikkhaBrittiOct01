@@ -10,6 +10,11 @@ class ApprovedApplication extends Model
 {
     use HasFactory;
     
+    protected $fillable = [
+        'tenant_id', 'student_id', 'scholarship_id', 'approved_amount',
+        'approved_cost', 'approval_cost', 'from_date', 'to_date', 'approval_date', 'approved_by', 'account_id'
+    ];
+    
     public function student()
     {
         return $this->belongsTo(Student::class);
@@ -18,6 +23,11 @@ class ApprovedApplication extends Model
     public function account()
     {
         return $this->belongsTo(Account::class);
+    }
+
+    public function scholarship()
+    {
+        return $this->belongsTo(Scholarship::class);
     }
 
     protected static function booted()

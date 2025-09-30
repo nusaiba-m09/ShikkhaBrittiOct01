@@ -10,6 +10,13 @@ class Account extends Model
 {
 
     use HasFactory;
+    
+    protected $table = 'accounts';
+    
+    protected $fillable = [
+        'accountable_id', 'accountable_type', 'account_title',
+        'account_type', 'account_number', 'bank_name', 'branch_name', 'account_status'
+    ];
 
     const payees = array('STUDENT', 'MENTOR');
     const account_types = array('BANK', 'BKASH', 'NAGAD', 'ROCKET', 'UPAY');

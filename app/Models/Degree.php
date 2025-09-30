@@ -10,6 +10,13 @@ class Degree extends Model
 {
     use HasFactory;
     
+    protected $table = 'degrees';
+    
+    protected $fillable = [
+        'student_id', 'degree_title', 'institution', 'department',
+        'session', 'current_semester', 'cgpa'
+    ];
+    
     const degree_levels = array("School", "College", "Diploma", "Bachelors", "Masters");
     const class_school = array("Class-1", "Class-2","Class-3", "Class-4","Class-5", "Class-6","Class-7", "Class-8","Class-9", "Class-10");
     const class_college = array("Class-11", "Class-12");

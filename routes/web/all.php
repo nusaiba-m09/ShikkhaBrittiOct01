@@ -32,6 +32,17 @@ Route::GET('/student/student-applications', [StudentApplicationController::class
 
 /*
 -----------------------------------------------------------
+ ==== Student Renewal Management starts Here  ===
+-----------------------------------------------------------
+*/
+Route::GET('/student/renewals', [App\Http\Controllers\Student\StudentRenewalController::class, 'index'])->name('student.renewals.index')->middleware('auth');
+Route::GET('/student/renewals/create', [App\Http\Controllers\Student\StudentRenewalController::class, 'create'])->name('student.renewals.create')->middleware('auth');
+Route::POST('/student/renewals', [App\Http\Controllers\Student\StudentRenewalController::class, 'store'])->name('student.renewals.store')->middleware('auth');
+Route::GET('/student/renewals/{id}', [App\Http\Controllers\Student\StudentRenewalController::class, 'show'])->name('student.renewals.show')->middleware('auth');
+
+
+/*
+-----------------------------------------------------------
  ==== Manage Web View Scholarship starts Here  ===
 -----------------------------------------------------------
 */

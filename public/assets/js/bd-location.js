@@ -6,33 +6,20 @@ window.onload = function () {
   var divisionSel_present = document.getElementById("division_present");
   var districtSel_present = document.getElementById("district_present");
   var upazilaSel_present = document.getElementById("upazila_present");
-  var form_type_present = document.getElementById("form_type_present").value;
+  var form_type_present = document.getElementById("form_type_present") ? document.getElementById("form_type_present").value : 'CREATE';
 
   var divisionSel_permanent = document.getElementById("division_permanent");
   var districtSel_permanent = document.getElementById("district_permanent");
   var upazilaSel_permanent = document.getElementById("upazila_permanent");
-  var form_type_permanent = document.getElementById("form_type_permanent").value;
+  var form_type_permanent = document.getElementById("form_type_permanent") ? document.getElementById("form_type_permanent").value : 'CREATE';
 
-  for (var x_dropdown in locationObject_dropdown) {
-    divisionSel_present.options[divisionSel_present.options.length] = new Option(x_dropdown, x_dropdown);
-  }
-  if (form_type_present == 'EDIT') {
-    divisionSel_present.onclick = function () {
-      upazilaSel_present.length = 1;
-      districtSel_present.length = 1;
-      for (var y_dropdown in locationObject_dropdown[this.value]) {
-        districtSel_present.options[districtSel_present.options.length] = new Option(y_dropdown, y_dropdown);
-      }
+  // Always populate all division options for present address
+  if (divisionSel_present) {
+    for (var x_dropdown in locationObject_dropdown) {
+      divisionSel_present.options[divisionSel_present.options.length] = new Option(x_dropdown, x_dropdown);
     }
-    districtSel_present.onclick = function () {
-      upazilaSel_present.length = 1;
-      var z_dropdown = locationObject_dropdown[divisionSel_present.value][this.value];
-      for (var i = 0; i < z_dropdown.length; i++) {
-        upazilaSel_present.options[upazilaSel_present.options.length] = new Option(z_dropdown[i], z_dropdown[i]);
-      }
-    }
-  }
-  else {
+    
+    // Set up change handlers for present address
     divisionSel_present.onchange = function () {
       upazilaSel_present.length = 1;
       districtSel_present.length = 1;
@@ -40,6 +27,7 @@ window.onload = function () {
         districtSel_present.options[districtSel_present.options.length] = new Option(y_dropdown, y_dropdown);
       }
     }
+    
     districtSel_present.onchange = function () {
       upazilaSel_present.length = 1;
       var z_dropdown = locationObject_dropdown[divisionSel_present.value][this.value];
@@ -49,28 +37,13 @@ window.onload = function () {
     }
   }
 
-
-
-  for (var x_dropdown_permanent in locationObject_dropdown) {
-    divisionSel_permanent.options[divisionSel_permanent.options.length] = new Option(x_dropdown_permanent, x_dropdown_permanent);
-  }
-  if (form_type_permanent == 'EDIT') {
-    divisionSel_permanent.onclick = function () {
-      upazilaSel_permanent.length = 1;
-      districtSel_permanent.length = 1;
-      for (var y_dropdown in locationObject_dropdown[this.value]) {
-        districtSel_permanent.options[districtSel_permanent.options.length] = new Option(y_dropdown, y_dropdown);
-      }
+  // Always populate all division options for permanent address
+  if (divisionSel_permanent) {
+    for (var x_dropdown_permanent in locationObject_dropdown) {
+      divisionSel_permanent.options[divisionSel_permanent.options.length] = new Option(x_dropdown_permanent, x_dropdown_permanent);
     }
-    districtSel_permanent.onclick = function () {
-      upazilaSel_permanent.length = 1;
-      var z_dropdown = locationObject_dropdown[divisionSel_permanent.value][this.value];
-      for (var i = 0; i < z_dropdown.length; i++) {
-        upazilaSel_permanent.options[upazilaSel_permanent.options.length] = new Option(z_dropdown[i], z_dropdown[i]);
-      }
-    }
-  }
-  else {
+    
+    // Set up change handlers for permanent address
     divisionSel_permanent.onchange = function () {
       upazilaSel_permanent.length = 1;
       districtSel_permanent.length = 1;
@@ -78,6 +51,7 @@ window.onload = function () {
         districtSel_permanent.options[districtSel_permanent.options.length] = new Option(y_dropdown, y_dropdown);
       }
     }
+    
     districtSel_permanent.onchange = function () {
       upazilaSel_permanent.length = 1;
       var z_dropdown = locationObject_dropdown[divisionSel_permanent.value][this.value];

@@ -83,7 +83,19 @@
                             @if ($student_data)
                                 <p>Student ID: {{ $student_data->sid }}</p>
                             @endif
-                            <p>Scholarship Candidate</p>
+                            <p>
+                                @if(Auth::user()->hasRole('Committee Member'))
+                                    Committee Member
+                                @elseif(Auth::user()->hasRole('SUPER_ADMIN'))
+                                    Super Admin
+                                @elseif(Auth::user()->hasRole('TENANT'))
+                                    Tenant Admin
+                                @elseif(Auth::user()->hasRole('MENTOR'))
+                                    Mentor
+                                @else
+                                    Scholarship Candidate
+                                @endif
+                            </p>
 
                         </div>
                         <ul>

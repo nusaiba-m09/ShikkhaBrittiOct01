@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="793.70013"
+   height="1122.5201"
+   viewBox="0 0 793.70013 1122.5201"
+   sodipodi:docname="11420144.ai"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <color-profile
+       inkscape:label="sRGB IEC61966-2.1"
+       name="sRGB IEC61966-2.1"
+       xlink:href="data:application/vnd.iccprofile;base64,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"
+       id="color-profile1" />
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath43">
+      <path
+         d="M 0,858.898 H 612.283 V 0 H 0 Z"
+         transform="translate(-98.103805,-751.05272)"
+         id="path43" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath45">
+      <path
+         d="M 0,858.898 H 612.283 V 0 H 0 Z"
+         transform="translate(-98.477005,-777.92792)"
+         id="path45" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath47">
+      <path
+         d="M 0,858.898 H 612.283 V 0 H 0 Z"
+         transform="translate(-104.2413,-773.61722)"
+         id="path47" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath49">
+      <path
+         d="M 0,858.898 H 612.283 V 0 H 0 Z"
+         transform="translate(-118.4061,-794.16502)"
+         id="path49" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:page
+       x="0"
+       y="0"
+       inkscape:label="1"
+       id="page1"
+       width="793.70013"
+       height="1122.5201"
+       bleed="11.33852 11.338667 11.338667 11.33852"
+       margin="0" />
+  </sodipodi:namedview>
+  <g
+     id="layer-MC0"
+     inkscape:groupmode="layer"
+     inkscape:label="PRINT">
+    <path
+       id="path1"
+       d="M 0,0 H 612.284 V 858.898 H 0 Z"
+       style="fill:#fffcf8;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,-11.33852,1133.8588)" />
+    <path
+       id="path2"
+       d="M 0,0 H 612.284 V 167.275 H 0 Z"
+       style="fill:#efe7dc;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,-11.33852,1133.8588)" />
+    <path
+       id="path3"
+       d="M 0,691.622 H 612.284 V 858.898 H 0 Z"
+       style="fill:#efe7dc;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,-11.33852,1133.8588)" />
+    <path
+       id="path4"
+       d="M 0,0 H 177.532"
+       style="fill:none;stroke:#96816e;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,478.12175,820.37521)" />
+    <text
+       id="text4"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,478.12241,729.85815)"><tspan
+         id="tspan4"
+         style="font-variant:normal;font-weight:500;font-stretch:normal;font-size:10px;font-family:Raleway-Medium;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1 1 0.93000001 0.79000002 0.77999997 0.33000001 1"
+         y="0">SUBTOTAL</tspan><tspan
+         id="tspan5"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="135.62"
+         y="0">$240</tspan><tspan
+         id="tspan6"
+         style="font-variant:normal;font-weight:500;font-stretch:normal;font-size:10px;font-family:Raleway-Medium;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0.33000001 1"
+         y="24.809999">TAX</tspan><tspan
+         id="tspan7"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="138.3"
+         y="24.809999">$30</tspan><tspan
+         id="tspan8"
+         style="font-variant:normal;font-weight:500;font-stretch:normal;font-size:10px;font-family:Raleway-Medium;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0.79000002 0.77999997 0.33000001 1.001"
+         y="49.619999">TOTAL</tspan><tspan
+         id="tspan9"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="135.69"
+         y="49.619999">$270</tspan></text>
+    <path
+       id="path9"
+       d="M 0,0 H 476.936"
+       style="fill:none;stroke:#96816e;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,78.916147,391.27895)" />
+    <path
+       id="path10"
+       d="M 0,0 H 476.936"
+       style="fill:none;stroke:#96816e;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,78.916147,679.16575)" />
+    <text
+       id="text10"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,424.28788)"><tspan
+         id="tspan10"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 -0.30000001 0 0 0 0 0 0 0 0 0 0 0 0 142.69 0 0 87.860001 87.860001"
+         y="0">General Construction$301$30</tspan><tspan
+         id="tspan11"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.16 0 0 -0.18000001 -0.13 0 0 0 0 0 104.83 0 0 87.860001 87.860001"
+         y="24.809999">Remodeling and Renovations$301$30</tspan><tspan
+         id="tspan12"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 0 0 0 -0.30000001 0 0 0 0 0 0 0 0 156.17999 0 0 87.860001 87.860001"
+         y="49.619999">Electrical Services$301$30</tspan><tspan
+         id="tspan13"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.050999999 0 154.321 0 0 87.860001 87.860001"
+         y="74.43">Plumbing Services$301$30</tspan><tspan
+         id="tspan14"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 -0.58999997 -0.25999999 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.050000001 0 0 -0.050000001 -0.090000004 0 0 0 0 -0.050999999 78.530998 0 0 87.860001 87.860001"
+         y="99.239998">HVAC Installation and Maintenance$301$30</tspan><tspan
+         id="tspan15"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.16 0 -0.090000004 0 0 0 0 0 0 0 0 0 0 0 163.52 0 0 87.860001 87.860001"
+         y="124.05">Rooﬁng Services$301$30</tspan><tspan
+         id="tspan16"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 149.53999 0 0 87.860001 87.860001"
+         y="148.86">Flooring Installation$301$30</tspan><tspan
+         id="tspan17"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.059999999 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 139.75999 0 0 87.860001 87.860001"
+         y="173.67">Painting and Finishing$301$30</tspan></text>
+    <text
+       id="text17"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,372.63295)"><tspan
+         id="tspan18"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.2934999 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.2934999 1.3 1.3 100.607 1.3 1.3 1.3 1.3 64.323997 1.3 1.3 1.3 62.542999 1.2934999 1.3 1.2934999 1.3"
+         y="0">ITEM DESCRIPTIONPRICEQTY.TOTAL</tspan><tspan
+         id="tspan19"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="-0.013"
+         dx="0 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3"
+         y="-76.699997">BILL FROM</tspan></text>
+    <text
+       id="text19"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,295.63028)"><tspan
+         id="tspan20"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.059999999"
+         y="0">Name Surname</tspan><tspan
+         id="tspan21"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.108 0 -0.192 0 0 0 -0.132 0 0 0 0 0 0 -0.324 -0.132"
+         y="14.004">Street X, City X, 000</tspan></text>
+    <text
+       id="text21"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,267.16415,270.37055)"><tspan
+         id="tspan22"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3 1.3 1.3 1.3 1.2934999"
+         y="0">BILL TO</tspan></text>
+    <text
+       id="text22"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,267.16415,295.63028)"><tspan
+         id="tspan23"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.059999999"
+         y="0">Name Surname</tspan><tspan
+         id="tspan24"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.108 0 -0.192 0 0 0 -0.132 0 0 0 0 0 0 -0.324 -0.132"
+         y="14.004">Street X, City X, 000</tspan></text>
+    <text
+       id="text24"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,455.83855,270.36988)"><tspan
+         id="tspan25"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3"
+         y="0">PAYMENT METHOD</tspan></text>
+    <text
+       id="text25"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,455.83855,295.63028)"><tspan
+         id="tspan26"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 -0.059999999 -0.059999999"
+         y="0">Bank account</tspan><tspan
+         id="tspan27"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         y="14.004">0000 0000 0000 0000</tspan></text>
+    <text
+       id="text27"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,789.80801)"><tspan
+         id="tspan28"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3078001 1.3 1.3 1.3 1.3"
+         y="0">CONTACT</tspan></text>
+    <text
+       id="text28"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,815.06841)"><tspan
+         id="tspan29"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 -0.86400002 -0.23999999 -0.059999999 0 0 0 0 0 0 -0.108 0 -1.1628 -0.23999999"
+         y="0">www.contractor.com</tspan><tspan
+         id="tspan30"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 -0.059999999 0 0 0 0 0 0 -0.108 0 -1.164 -0.23999999 -0.059999999"
+         y="18.996">hello@contractor.com</tspan><tspan
+         id="tspan31"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         y="37.992001">+00 000 000 000</tspan></text>
+    <text
+       id="text31"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,989.86988)"><tspan
+         id="tspan32"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.2934999 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3 1.3"
+         y="0">TERMS &amp; CONDITIONS</tspan></text>
+    <text
+       id="text32"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,78.490947,1015.1316)"><tspan
+         id="tspan33"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -0.132 0 -0.192 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.27599999 0 0 0 0 0 0 0 -0.059999999 0 0 0 -0.059999999 0 0 0 0 0 -0.1068 -0.0612 0 0 0 -0.27599999 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.132 -0.324"
+         y="0">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh </tspan><tspan
+         id="tspan34"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.192 0 -0.059999999 0 0 0 0 0 0 -0.192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.32280001 -0.21600001 0 0 0 0 0 0 0 0 0 0 0 -0.336"
+         y="14.4">euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad </tspan><tspan
+         id="tspan35"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Raleway-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 0 -0.32280001 -0.2172 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.23999999 -0.27599999 0 -0.192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.27599999"
+         y="28.799999">minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis.</tspan></text>
+    <text
+       id="text35"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,546.98961,112.49681)"><tspan
+         id="tspan36"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3 1.3 1.3 1.3 1.3"
+         y="0">NUMBER:</tspan></text>
+    <text
+       id="text36"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,628.12695,112.49681)"><tspan
+         id="tspan37"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#ee9774;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         y="0"> </tspan></text>
+    <text
+       id="text37"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,633.17095,112.49681)"><tspan
+         id="tspan38"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#b79392;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3 1.3 1.3 1.3"
+         y="0">462624</tspan></text>
+    <text
+       id="text38"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,546.98961,138.15015)"><tspan
+         id="tspan39"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#96816e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3 1.2934999 1.3"
+         y="0">DATE:</tspan></text>
+    <text
+       id="text39"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,600.17695,138.15015)"><tspan
+         id="tspan40"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#ee9774;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         y="0"> </tspan></text>
+    <text
+       id="text40"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,605.21228,138.15015)"><tspan
+         id="tspan41"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13px;font-family:AbhayaLibre-Regular;writing-mode:lr-tb;fill:#b79392;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 1.3 1.3 1.3 1.3 1.3 1.3 1.3"
+         y="0">12/05/25</tspan></text>
+    <text
+       id="text41"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,180.35868,140.83015)"><tspan
+         id="tspan42"
+         style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:70px;font-family:AnticDidone-Regular;writing-mode:lr-tb;fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 -2.8 -7 -4.1999998 -2.8"
+         y="0">Invoice.</tspan></text>
+    <path
+       id="path42"
+       d="m 0,0 v 3.79 h -30.413 v -3.805 c 0,-3.446 2.785,-6.293 6.231,-6.293 H 3.065 C 2.804,-6.071 2.552,-5.862 2.314,-5.624 0.826,-4.131 -0.007,-2.108 0,0"
+       style="fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,119.46655,132.45521)"
+       clip-path="url(#clipPath43)" />
+    <path
+       id="path44"
+       d="m 0,0 c 0.389,-0.388 0.388,-1.018 -0.001,-1.407 l -4.521,-4.524 c -0.187,-0.187 -0.439,-0.293 -0.703,-0.294 h -0.003 c -0.265,10e-4 -0.518,0.108 -0.704,0.298 l -2.289,2.312 c -0.386,0.392 -0.383,1.021 0.008,1.409 0.39,0.386 1.02,0.383 1.406,-0.007 l 1.585,-1.601 3.815,3.815 C -1.018,0.389 -0.389,0.389 0,0 m -11.996,3.187 v -7.498 c 0,-1.753 1.145,-3.984 2.594,-4.973 l 5.278,-3.623 5.299,3.623 c 1.449,0.989 2.6,3.219 2.6,4.973 v 7.488 l -7.885,3.9 z"
+       style="fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,119.96415,96.621613)"
+       clip-path="url(#clipPath45)" />
+    <path
+       id="path46"
+       d="m 0,0 c 0,-2.413 -1.472,-5.257 -3.467,-6.616 l -5.843,-4.007 c -0.163,-0.112 -0.358,-0.173 -0.556,-0.173 -0.198,0 -0.392,0.06 -0.554,0.173 l -5.86,4.007 c -1.993,1.36 -3.469,4.204 -3.469,6.616 v 8.119 c -0.013,0.374 0.192,0.722 0.525,0.893 l 8.907,4.377 c 0.274,0.135 0.594,0.135 0.868,0 l 8.923,-4.39 C -0.193,8.828 0.012,8.481 0,8.106 Z m -23.783,20.548 c -2.311,0 -4.191,-1.855 -4.191,-4.131 l -0.245,-33.529 h 22.913 c 0.467,-0.018 0.835,-0.403 0.832,-0.87 v -4.583 c -0.009,-3.464 2.784,-6.283 6.248,-6.308 h 0.021 c 3.451,0.025 6.228,2.843 6.205,6.294 L 8,16.06 c 0,1.748 0.786,3.3 1.968,4.488 z"
+       style="fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,127.64988,102.36921)"
+       clip-path="url(#clipPath47)" />
+    <path
+       id="path48"
+       d="M 0,0 H -0.026 C -2.47,0 -4.502,-2.041 -4.502,-4.486 v -7.632 h 8.91 v 7.647 C 4.419,-2.022 2.449,-0.024 0,0"
+       style="fill:#9b7373;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(1.3333333,0,0,-1.3333333,146.53628,74.972147)"
+       clip-path="url(#clipPath49)" />
+  </g>
+</svg>

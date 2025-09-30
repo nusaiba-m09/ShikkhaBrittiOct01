@@ -45,6 +45,7 @@
             <!-- column -->
             <div class="col-md-12 mt-4">
                 <div class="card card-body">
+                    <h4 class="card-title mb-3">Generate for Single Scholarship</h4>
                     <form method="post" action="{{ route('manage_monthly_statement_store') }}">
                         @csrf
                         <div class="card-body">
@@ -77,6 +78,42 @@
                 </div>
 
             </div>
+
+            <!-- Bulk Generation Column -->
+            <div class="col-md-12 mt-4">
+                <div class="card card-body bg-light border-primary">
+                    <h4 class="card-title mb-3 text-primary">
+                        <i class="fas fa-layer-group mr-2"></i>Bulk Generate for ALL Scholarships
+                    </h4>
+                    <p class="text-muted mb-3">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        This will create statements for all active scholarships at once for the selected month. 
+                        Existing statements will be skipped automatically.
+                    </p>
+                    <form method="post" action="{{ route('manage_monthly_statement_bulk_store') }}" 
+                          onsubmit="return confirm('Are you sure you want to generate statements for ALL scholarships? This may take a moment.');">
+                        @csrf
+                        <div class="card-body">
+                            <!-- select -->
+                            <div class="form-group">
+                                <label>Month & Year<span class="text-danger">*</span></label>
+                                <input type="text" name="month_year" id="bulk_for_month" class="form-control"
+                                    placeholder="Select Month & Year" required>
+                                <small class="form-text text-muted">All active students across all scholarships will have statements generated for this month.</small>
+                            </div>
+                       
+                        </div>
+                        <!-- /.card-body -->
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-rocket mr-2"></i>Bulk Generate for ALL Scholarships
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
         </div>
     </div>
 @endsection
@@ -86,6 +123,12 @@
 
     <script>
         $("#for_month").datepicker({
+            format: "yyyy-mm-dd",
+            startView: "months",
+            minViewMode: "months"
+        });
+        
+        $("#bulk_for_month").datepicker({
             format: "yyyy-mm-dd",
             startView: "months",
             minViewMode: "months"

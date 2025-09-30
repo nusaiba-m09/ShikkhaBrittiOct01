@@ -81,6 +81,12 @@
                             </div>
                         </div>
                         <div class="card-body">
+                            @if(isset($message))
+                                <div class="alert alert-info text-center">
+                                    <i class="fas fa-info-circle"></i> {{ $message }}
+                                </div>
+                            @endif
+                            
                             @if($alerts->count() > 0)
                                 <div class="table-responsive">
                                     <table class="table table-bordered table-striped">
@@ -147,7 +153,13 @@
                                 <div class="text-center py-4">
                                     <i class="fas fa-bell fa-3x text-muted mb-3"></i>
                                     <h5 class="text-muted">No alerts found</h5>
-                                    <p class="text-muted">All caught up! No pending alerts at the moment.</p>
+                                    <p class="text-muted">
+                                        @if(isset($message))
+                                            {{ $message }}
+                                        @else
+                                            All caught up! No pending alerts at the moment.
+                                        @endif
+                                    </p>
                                 </div>
                             @endif
                         </div>
