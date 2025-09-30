@@ -48,7 +48,8 @@
                                             <select name="scholarship_id" id="scholarship_id" class="form-control @error('scholarship_id') is-invalid @enderror" required>
                                                 <option value="">Choose a scholarship...</option>
                                                 @foreach($scholarships as $scholarship)
-                                                    <option value="{{ $scholarship->id }}" data-amount="{{ $scholarship->amount }}">
+                                                    <option value="{{ $scholarship->id }}" data-amount="{{ $scholarship->amount }}"
+                                                        @if($selectedScholarshipId == $scholarship->id) selected @endif>
                                                         {{ $scholarship->scholarship_title }} - {{ $scholarship->level }} ({{ number_format($scholarship->amount, 2) }} BDT)
                                                     </option>
                                                 @endforeach
@@ -62,8 +63,14 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="student_id">Select Student *</label>
-                                            <select name="student_id" id="student_id" class="form-control @error('student_id') is-invalid @enderror" required disabled>
-                                                <option value="">First select a scholarship...</option>
+                                            <select name="student_id" id="student_id" class="form-control @error('student_id') is-invalid @enderror" required 
+                                                @if(!$selectedScholarshipId) disabled @endif>
+                                                <option value="">@if($selectedScholarshipId) Choose a student... @else First select a scholarship... @endif</option>
+                                                @if($selectedStudent && $selectedScholarship)
+                                                    <option value="{{ $selectedStudent->id }}" selected data-current-amount="{{ $originalAmount }}">
+                                                        {{ $selectedStudent->name }} ({{ $selectedStudent->sid }}) - Current: {{ number_format($originalAmount, 2) }} BDT
+                                                    </option>
+                                                @endif
                                             </select>
                                             @error('student_id')
                                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -77,7 +84,8 @@
                                         <div class="form-group">
                                             <label>Original Scholarship Amount</label>
                                             <div class="input-group">
-                                                <input type="text" id="original_amount" class="form-control" readonly>
+                                                <input type="text" id="original_amount" class="form-control" readonly 
+                                                    value="@if($originalAmount){{ number_format($originalAmount, 2) }}@endif">
                                                 <div class="input-group-append">
                                                     <span class="input-group-text">BDT</span>
                                                 </div>
@@ -150,6 +158,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const adjustedAmountInput = document.getElementById('adjusted_amount');
     const differenceInput = document.getElementById('difference');
 
+    // Check if we have pre-selected values
+    const selectedScholarshipId = '{{ $selectedScholarshipId }}';
+    const selectedStudentId = '{{ $selectedStudentId }}';
+    const preSelectedOriginalAmount = '{{ $originalAmount }}';
+
+    // If we have pre-selected values, load students and set up the form
+    if (selectedScholarshipId && selectedStudentId) {
+        loadStudentsForScholarship(selectedScholarshipId, selectedStudentId);
+        if (preSelectedOriginalAmount) {
+            originalAmountInput.value = parseFloat(preSelectedOriginalAmount).toFixed(2);
+        }
+    }
+
     // When scholarship is selected, load students
     scholarshipSelect.addEventListener('change', function() {
         const scholarshipId = this.value;
@@ -175,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
         calculateDifference();
     });
 
-    function loadStudentsForScholarship(scholarshipId) {
+    function loadStudentsForScholarship(scholarshipId, preSelectedStudentId = null) {
         fetch(`/admin/scholarship-adjustments/${scholarshipId}/students`)
             .then(response => response.json())
             .then(students => {
@@ -185,9 +206,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     option.value = student.id;
                     option.textContent = `${student.name} (${student.sid}) - Current: ${student.current_amount} BDT`;
                     option.dataset.currentAmount = student.current_amount;
+                    
+                    // Pre-select the student if specified
+                    if (preSelectedStudentId && student.id == preSelectedStudentId) {
+                        option.selected = true;
+                    }
+                    
                     studentSelect.appendChild(option);
                 });
                 studentSelect.disabled = false;
+                
+                // If we have a pre-selected student, update the original amount
+                if (preSelectedStudentId) {
+                    updateOriginalAmount();
+                }
             })
             .catch(error => {
                 console.error('Error loading students:', error);

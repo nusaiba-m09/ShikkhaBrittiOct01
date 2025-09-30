@@ -415,7 +415,9 @@ class ManageMonthlyStatementController extends Controller
         }
 
         // Build query to get ALL statements for the month (not filtered by scholarship)
-        $statementsQuery = MonthlyStatement::with(['student', 'account', 'scholarship', 'student.coordinator']);
+        $statementsQuery = MonthlyStatement::with(['student', 'account', 'scholarship', 'student.coordinator' => function($query) {
+            $query->withoutGlobalScopes();
+        }]);
 
         // Fix the date filtering - use more flexible date matching
         $yearMonth = substr($monthYear, 0, 7); // Get YYYY-MM part

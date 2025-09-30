@@ -13,6 +13,7 @@ use App\Http\Controllers\Tenant\TenantScholarshipController;
 use App\Http\Controllers\Tenant\ManageMentorAccountController;
 use App\Http\Controllers\Tenant\ManageMentorController;
 use App\Http\Controllers\Tenant\ManageMonthlyStatementController;
+use App\Http\Controllers\Tenant\YearlyStatementController;
 use App\Http\Controllers\AlertController;
 use App\Http\Controllers\BillingConfigurationController;
 use App\Http\Controllers\EnhancedBillingController;
@@ -210,6 +211,18 @@ Route::get('/manage-monthly-statement-html2pdf', [ManageMonthlyStatementControll
 // Consolidated Monthly Bill Routes
 Route::GET('/consolidated-bill-form', [ManageMonthlyStatementController::class, 'showConsolidatedBillForm'])->name('consolidated_bill_form')->middleware('auth');
 Route::POST('/consolidated-bill-generate', [ManageMonthlyStatementController::class, 'generateConsolidatedBill'])->name('consolidated_bill_generate')->middleware('auth');
+
+// Yearly Statement Routes
+Route::GET('/yearly-statements', [YearlyStatementController::class, 'index'])->name('yearly_statements.index')->middleware('auth');
+Route::GET('/yearly-statements/create', [YearlyStatementController::class, 'create'])->name('yearly_statements.create')->middleware('auth');
+Route::POST('/yearly-statements', [YearlyStatementController::class, 'store'])->name('yearly_statements.store')->middleware('auth');
+Route::GET('/yearly-statements/{id}', [YearlyStatementController::class, 'show'])->name('yearly_statements.show')->middleware('auth');
+Route::GET('/yearly-statements/{id}/edit', [YearlyStatementController::class, 'edit'])->name('yearly_statements.edit')->middleware('auth');
+Route::PUT('/yearly-statements/{id}', [YearlyStatementController::class, 'update'])->name('yearly_statements.update')->middleware('auth');
+Route::DELETE('/yearly-statements/{id}', [YearlyStatementController::class, 'destroy'])->name('yearly_statements.destroy')->middleware('auth');
+Route::POST('/yearly-statements/{id}/regenerate', [YearlyStatementController::class, 'regenerate'])->name('yearly_statements.regenerate')->middleware('auth');
+Route::GET('/yearly-statements/{id}/export', [YearlyStatementController::class, 'export'])->name('yearly_statements.export')->middleware('auth');
+Route::GET('/yearly-statements-statistics', [YearlyStatementController::class, 'statistics'])->name('yearly_statements.statistics')->middleware('auth');
 
 // send sms test
 Route::POST('/sendSingleSMS', [ManageApplicationController::class, 'sendSingleSMS'])->name('send_single_sms')->middleware('auth');

@@ -30,7 +30,7 @@ class ScholarshipAdjustmentController extends Controller
     /**
      * Show the form for creating a new adjustment
      */
-    public function create()
+    public function create(Request $request)
     {
         $students = Student::with(['user', 'approvedApplications.scholarship'])
             ->whereHas('approvedApplications')
@@ -38,7 +38,42 @@ class ScholarshipAdjustmentController extends Controller
 
         $scholarships = Scholarship::where('status', 'ACTIVE')->get();
 
-        return view('admin.scholarship_adjustments.create', compact('students', 'scholarships'));
+        // Get pre-selected values from query parameters
+        $selectedStudentId = $request->get('student_id');
+        $selectedScholarshipId = $request->get('scholarship_id');
+        
+        // Get the selected student and scholarship data for pre-population
+        $selectedStudent = null;
+        $selectedScholarship = null;
+        $originalAmount = null;
+        
+        if ($selectedStudentId && $selectedScholarshipId) {
+            $selectedStudent = Student::with(['user', 'approvedApplications.scholarship'])
+                ->find($selectedStudentId);
+            
+            $selectedScholarship = Scholarship::find($selectedScholarshipId);
+            
+            // Get the current approved amount for this student and scholarship
+            if ($selectedStudent && $selectedScholarship) {
+                $approvedApplication = ApprovedApplication::where('student_id', $selectedStudentId)
+                    ->where('scholarship_id', $selectedScholarshipId)
+                    ->first();
+                
+                if ($approvedApplication) {
+                    $originalAmount = $approvedApplication->approved_amount;
+                }
+            }
+        }
+
+        return view('admin.scholarship_adjustments.create', compact(
+            'students', 
+            'scholarships', 
+            'selectedStudentId', 
+            'selectedScholarshipId', 
+            'selectedStudent', 
+            'selectedScholarship', 
+            'originalAmount'
+        ));
     }
 
     /**

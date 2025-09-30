@@ -22,6 +22,11 @@ class Scholarship extends Model
         return $this->belongsToMany(Student::class, 'scholarship_student')->withoutGlobalScopes()->wherePivot('is_approve',1);
     }
 
+    public function approvedApplications()
+    {
+        return $this->hasMany(ApprovedApplication::class);
+    }
+
 
     protected static function booted()
     {

@@ -73,6 +73,7 @@
                     </li>
                 @endcan
                 @can('admin-can')
+                    @unlessrole('Committee Member')
                     <li class="nav-item">
                         <a href="{{ route('manage_permissions.index') }}" class="nav-link">
                             <i class="nav-icon fas fa-user-secret"></i>
@@ -81,9 +82,10 @@
                             </p>
                         </a>
                     </li>
+                    @endunlessrole
                 @endcan
                 {{-- @can('admin-can', 'tenant-can') --}}
-                @role('SUPER_ADMIN|TENANT|Committee Member')
+                @role('SUPER_ADMIN|TENANT')
                 <li class="nav-item">
                     <a href="{{ route('alerts.index') }}" class="nav-link">
                         <i class="nav-icon fas fa-bell"></i>
@@ -214,6 +216,75 @@
                             <a href="{{ route('consolidated_bill_form') }}" class="nav-link">
                                 <i class="far fa-circle nav-icon text-danger"></i>
                                 <p>Consolidated Monthly Bill</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('yearly_statements.index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-primary"></i>
+                                <p>Yearly Statements</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @endrole
+
+                {{-- Committee Member specific menu items --}}
+                @role('Committee Member')
+                <li class="nav-item">
+                    <a href="{{ route('manage_applications_scholarships_index') }}" class="nav-link">
+                        <i class="nav-icon fas fa-check-circle"></i>
+                        <p>
+                            Approved Applications
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('scholarship-adjustments.index') }}" class="nav-link">
+                        <i class="nav-icon fas fa-adjust"></i>
+                        <p>
+                            Scholarship Adjustments
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-address-card"></i>
+                        <p>
+                            Payment Statement
+                            <i class="fas fa-angle-left right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('manage_monthly_statement_create') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-success"></i>
+                                <p>Create New Statement</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('manage_statement_search') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-success"></i>
+                                <p>Monthly Statement</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('manage_monthly_statement_index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-success"></i>
+                                <p>Statement List</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('yearly_statements.index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon text-primary"></i>
+                                <p>Yearly Statements</p>
                             </a>
                         </li>
                     </ul>
